@@ -239,14 +239,20 @@ hl.window_rule({
     no_focus = true,
 })
 
--- Java/AWT tooltip and popup windows (RuneLite, JetBrains) map as separate
--- XWayland windows titled "winN" and grab keyboard focus on every hover.
--- Match the title, not the class: RuneLite forks report different classes.
+-- Java (AWT/Swing) shows a popup that must draw over a heavyweight component,
+-- such as a tooltip over RuneLite's game canvas, in its own X11 window titled
+-- win0, win1, and so on. Focusing it makes the app lose focus and hide the
+-- popup, which hands focus back, which shows the popup again: the window
+-- flickers and the tooltip can never be used. Popups float so they appear
+-- where the app placed them instead of being tiled. Match the title, not the
+-- class: RuneLite forks report different classes.
 hl.window_rule({
-    name  = "java-popup-no-focus",
-    match = { xwayland = true, title = "^win[0-9]+$" },
+    name  = "java-popups-no-focus",
+    match = { title = "^win[0-9]+$", xwayland = true },
 
-    no_focus = true,
+    float            = true,
+    no_initial_focus = true,
+    no_focus         = true,
 })
 
 -- Steam's hidden zero-size helper window steals focus on launch unless it is
