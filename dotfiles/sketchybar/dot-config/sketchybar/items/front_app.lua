@@ -10,14 +10,14 @@ local front_app = sbar.add("item", "front_app", {
       size = 14.0,
     },
     max_chars = 50,
-    color = colors.arch_text,
+    color = colors.label,
     padding_left = 12,
     padding_right = 12,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
     border_width = 0,
   },
   updates = true,
@@ -36,7 +36,7 @@ end)
 front_app:subscribe("mouse.entered", function()
   front_app:set({
     background = {
-      color = colors.with_alpha(colors.arch_blue, 0.3)
+      color = colors.fill_hover
     }
   })
 end)
@@ -44,7 +44,7 @@ end)
 front_app:subscribe("mouse.exited", function()
   front_app:set({
     background = {
-      color = colors.arch_alt_bg
+      color = colors.fill
     }
   })
 end)

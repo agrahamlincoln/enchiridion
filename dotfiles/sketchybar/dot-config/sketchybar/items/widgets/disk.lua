@@ -9,22 +9,22 @@ local disk = sbar.add("item", "widgets.disk", {
   update_freq = 300,
   icon = {
     string = icons.disk,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 12 },
     padding_left = 8,
     padding_right = 4,
   },
   label = {
     string = "0%",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.numbers, size = 12 },
     padding_left = 4,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
     drawing = true,
     border_width = 0,
   },
@@ -34,9 +34,9 @@ disk:subscribe({ "routine", "system_woke" }, function()
   sbar.exec("df -H /System/Volumes/Data | awk 'NR==2 {print $5}'", function(result)
     local pct = tonumber(result:match("(%d+)")) or 0
 
-    local color = colors.arch_text
+    local color = colors.label
     if pct >= 95 then
-      color = colors.arch_urgent
+      color = colors.red
     elseif pct >= 90 then
       color = colors.orange
     elseif pct >= 80 then
@@ -67,9 +67,9 @@ disk:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     disk:set({
       background = {
-        color = colors.arch_blue,
-        corner_radius = 10,
-        height = 24,
+        color = colors.fill_hover,
+        corner_radius = 11,
+        height = 22,
         border_width = 0,
         drawing = true,
       },
@@ -81,9 +81,9 @@ disk:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     disk:set({
       background = {
-        color = colors.arch_alt_bg,
-        corner_radius = 10,
-        height = 24,
+        color = colors.fill,
+        corner_radius = 11,
+        height = 22,
         border_width = 0,
         drawing = true,
       },

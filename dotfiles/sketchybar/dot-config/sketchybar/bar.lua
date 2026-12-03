@@ -1,11 +1,13 @@
 local colors = require("colors")
 
--- Equivalent to the --bar domain
+-- Translucent bar in the style of the macOS 26+ menu bar
 sbar.bar({
   topmost = "window",
-  height = 30,
-  color = colors.transparent,
-  padding_right = 6,
-  padding_left = 6,
+  height = 28,
+  color = colors.bar.bg,
+  blur_radius = 30,
+  border_width = 0,
+  padding_right = 8,
+  padding_left = 8,
   notch_width = 200,
 })

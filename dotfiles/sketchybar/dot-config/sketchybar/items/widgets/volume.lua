@@ -9,22 +9,22 @@ local volume = sbar.add("item", "widgets.volume", {
   padding_right = 2,
   icon = {
     string = icons.volume._100,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 14 },
     padding_left = 8,
     padding_right = 8,
   },
   label = {
     string = "50%",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.numbers, size = 12 },
     padding_left = 8,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
 })
 
@@ -35,16 +35,16 @@ local popup_width = 200
 local volume_slider = sbar.add("slider", popup_width, {
   position = "popup." .. volume.name,
   slider = {
-    highlight_color = colors.arch_blue,
+    highlight_color = colors.accent,
     background = {
       height = 6,
       corner_radius = 3,
-      color = colors.arch_alt_bg,
+      color = colors.fill,
     },
     knob = {
       string = "􀀁",
       drawing = true,
-      color = colors.arch_blue,
+      color = colors.accent,
     },
   },
   background = { drawing = false },
@@ -55,12 +55,12 @@ local volume_slider = sbar.add("slider", popup_width, {
 volume:subscribe("volume_change", function(env)
   local vol = tonumber(env.INFO) or 0
   local icon = icons.volume._100
-  local color = colors.arch_text
+  local color = colors.label
 
   -- Determine icon and color based on volume level
   if vol == 0 then
     icon = icons.volume._0
-    color = colors.arch_urgent
+    color = colors.red
   elseif vol < 30 then
     icon = icons.volume._10
   elseif vol < 70 then
@@ -111,10 +111,10 @@ volume:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     volume:set({
       background = {
-        color = colors.arch_blue,
+        color = colors.fill_hover,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)
@@ -124,10 +124,10 @@ volume:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     volume:set({
       background = {
-        color = colors.arch_alt_bg,
+        color = colors.fill,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)

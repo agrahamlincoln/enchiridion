@@ -8,20 +8,20 @@ local battery = sbar.add("item", "widgets.battery", {
   padding_right = 2,
   icon = {
     font = { size = 14 },
-    color = colors.arch_text,
+    color = colors.label,
     padding_left = 8,
     padding_right = 8,
   },
   label = {
     font = { family = settings.font.numbers, size = 12 },
-    color = colors.arch_text,
+    color = colors.label,
     padding_left = 8,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
   update_freq = 180,
   popup = { align = "center" }
@@ -33,20 +33,18 @@ local remaining_time = sbar.add("item", {
     string = "Time remaining:",
     width = 100,
     align = "left",
-    color = colors.arch_text,
+    color = colors.label,
   },
   label = {
     string = "??:??h",
     width = 100,
     align = "right",
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = {
-    color = colors.arch_mine_shaft,
+    color = colors.fill,
     corner_radius = 8,
     height = 30,
-    border_width = 1,
-    border_color = colors.arch_alt_bg,
   }
 })
 
@@ -62,7 +60,7 @@ battery:subscribe({"routine", "power_source_change", "system_woke"}, function()
       label = charge .. "%"
     end
 
-    local color = colors.arch_text
+    local color = colors.label
     local charging, _, _ = batt_info:find("AC Power")
 
     if charging then
@@ -79,7 +77,7 @@ battery:subscribe({"routine", "power_source_change", "system_woke"}, function()
         color = colors.orange
       else
         icon = icons.battery._0
-        color = colors.arch_urgent
+        color = colors.red
       end
     end
 
@@ -121,10 +119,10 @@ battery:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     battery:set({
       background = {
-        color = colors.arch_blue,
+        color = colors.fill_hover,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)
@@ -134,10 +132,10 @@ battery:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     battery:set({
       background = {
-        color = colors.arch_alt_bg,
+        color = colors.fill,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)

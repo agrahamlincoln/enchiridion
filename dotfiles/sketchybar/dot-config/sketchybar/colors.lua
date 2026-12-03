@@ -1,33 +1,43 @@
-return {
-  -- Waybar-inspired Arch Linux colors
-  arch_blue = 0xff1793d1,
-  arch_mine_shaft = 0xff333333,
-  arch_text = 0xffffffff,
-  arch_alt_bg = 0xff444444,
-  arch_urgent = 0xfff43f5e,
+-- macOS dark-appearance system palette over a translucent bar
+local function rgba(r, g, b, a)
+  return (math.floor(a * 255 + 0.5) << 24) | (r << 16) | (g << 8) | b
+end
 
-  -- Semantic colors (Tailwind-derived)
-  black = 0xff292524,
-  white = 0xffd4d4d8,
-  red = 0xfff43f5e,
-  green = 0xff22c55e,
-  blue = 0xff3b82f6,
-  yellow = 0xfffcd34d,
-  orange = 0xfffb923c,
-  magenta = 0xffe879f9,
-  grey = 0xffd4d4d8,
+return {
+  -- System colors (dark appearance)
+  accent = 0xff0a84ff,
+  red = 0xffff453a,
+  orange = 0xffff9f0a,
+  yellow = 0xffffd60a,
+  green = 0xff32d74b,
+  blue = 0xff0a84ff,
+  magenta = 0xffbf5af2,
+
+  -- Label hierarchy
+  label = rgba(255, 255, 255, 0.85),
+  label_secondary = rgba(255, 255, 255, 0.55),
+  on_accent = 0xffffffff,
+
+  -- Translucent fills for capsules and hover states
+  fill = rgba(255, 255, 255, 0.10),
+  fill_hover = rgba(255, 255, 255, 0.20),
+  separator = rgba(255, 255, 255, 0.12),
+
+  black = 0xff1c1c1e,
+  white = rgba(255, 255, 255, 0.85),
+  grey = rgba(255, 255, 255, 0.55),
   transparent = 0x00000000,
 
   bar = {
-    bg = 0xf00a0a0a,
-    border = 0xff333333,
+    bg = rgba(30, 30, 30, 0.35),
+    border = rgba(255, 255, 255, 0.12),
   },
   popup = {
-    bg = 0xc00a0a0a,
-    border = 0xff333333
+    bg = rgba(40, 40, 42, 0.78),
+    border = rgba(255, 255, 255, 0.14),
   },
-  bg1 = 0xff333333,
-  bg2 = 0xff444444,
+  bg1 = rgba(255, 255, 255, 0.10),
+  bg2 = rgba(255, 255, 255, 0.10),
 
   with_alpha = function(color, alpha)
     if alpha > 1.0 or alpha < 0.0 then return color end

@@ -2,30 +2,30 @@
 
 source "$HOME/.config/sketchybar/colors.lua" 2>/dev/null || {
   # Define colors directly if colors.lua doesn't work
-  arch_blue=0xff1793d1
-  arch_text=0xffffffff
-  arch_alt_bg=0xff444444
-  arch_urgent=0xfff43f5e
+  accent=0xff0a84ff
+  label=0xd9ffffff
+  fill=0x1affffff
+  red=0xffff453a
 }
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 
 brew_item=(
-  icon=🍺
+  icon=􀐚
   label="?"
   padding_left=2
   padding_right=2
-  icon.color=$arch_text
-  icon.font.size=12
+  icon.color=$label
+  icon.font="SF Pro:Bold:12"
   icon.padding_left=8
   icon.padding_right=4
-  label.color=$arch_text
+  label.color=$label
   label.font="SF Mono:Bold:12"
   label.padding_left=4
   label.padding_right=8
-  background.color=$arch_alt_bg
-  background.corner_radius=10
-  background.height=24
+  background.color=$fill
+  background.corner_radius=11
+  background.height=22
   background.drawing=on
   background.border_width=0
   script="$PLUGIN_DIR/brew.sh"

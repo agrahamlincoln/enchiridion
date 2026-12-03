@@ -57,22 +57,22 @@ local cpu = sbar.add("item", "widgets.cpu", {
   padding_right = 2,
   icon = {
     string = icons.cpu,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 12 },
     padding_left = 8,
     padding_right = 4,
   },
   label = {
     string = blocks[1]:rep(max_history) .. " 0%",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.numbers, size = 12 },
     padding_left = 4,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
     drawing = true,
     border_width = 0,
   },
@@ -91,8 +91,8 @@ cpu:subscribe("cpu_update", function(env)
   local sparkline = generate_sparkline()
 
   -- Color coding based on CPU load
-  local color = colors.arch_text
-  local sparkline_color = colors.arch_blue
+  local color = colors.label
+  local sparkline_color = colors.accent
   if load > 30 then
     if load < 60 then
       color = colors.yellow
@@ -101,8 +101,8 @@ cpu:subscribe("cpu_update", function(env)
       color = colors.orange
       sparkline_color = colors.orange
     else
-      color = colors.arch_urgent
-      sparkline_color = colors.arch_urgent
+      color = colors.red
+      sparkline_color = colors.red
     end
   end
 
@@ -126,9 +126,9 @@ cpu:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     cpu:set({
       background = {
-        color = colors.arch_blue,
-        corner_radius = 10,
-        height = 24,
+        color = colors.fill_hover,
+        corner_radius = 11,
+        height = 22,
         border_width = 0,
         drawing = true,
       }
@@ -140,9 +140,9 @@ cpu:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     cpu:set({
       background = {
-        color = colors.arch_alt_bg,
-        corner_radius = 10,
-        height = 24,
+        color = colors.fill,
+        corner_radius = 11,
+        height = 22,
         border_width = 0,
         drawing = true,
       }

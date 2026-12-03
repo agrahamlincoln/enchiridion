@@ -13,21 +13,21 @@ local media = sbar.add("item", "widgets.media", {
   padding_left = 8,
   padding_right = 8,
   icon = {
-    string = "󰋋", -- Music note icon
-    color = colors.arch_text,
+    string = "􀑪",
+    color = colors.label,
     font = { size = 14 },
     padding_right = 6,
   },
   label = {
     string = "No Music",
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 12 },
     max_chars = 25,
   },
   background = {
-    color = colors.arch_blue,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
   drawing = false,
   updates = true,
@@ -49,12 +49,12 @@ sbar.add("item", {
   position = "popup." .. media.name,
   icon = {
     string = icons.media.back,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 16 }
   },
   label = { drawing = false },
   background = {
-    color = colors.arch_mine_shaft,
+    color = colors.fill,
     corner_radius = 8,
     height = 30,
   },
@@ -64,12 +64,12 @@ sbar.add("item", {
   position = "popup." .. media.name,
   icon = {
     string = icons.media.play_pause,
-    color = colors.arch_blue,
+    color = colors.accent,
     font = { size = 16 }
   },
   label = { drawing = false },
   background = {
-    color = colors.arch_mine_shaft,
+    color = colors.fill,
     corner_radius = 8,
     height = 30,
   },
@@ -79,12 +79,12 @@ sbar.add("item", {
   position = "popup." .. media.name,
   icon = {
     string = icons.media.forward,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 16 }
   },
   label = { drawing = false },
   background = {
-    color = colors.arch_mine_shaft,
+    color = colors.fill,
     corner_radius = 8,
     height = 30,
   },
@@ -107,11 +107,11 @@ media:subscribe("media_change", function(env)
       drawing = playing,
       label = {
         string = display_text,
-        color = colors.arch_mine_shaft -- Dark text on blue background
+        color = colors.label
       },
       icon = {
-        string = playing and "󰝚" or "󰋋", -- Playing or music note icon
-        color = colors.arch_mine_shaft
+        string = "􀑪",
+        color = colors.label
       }
     })
 
@@ -144,7 +144,7 @@ end)
 media:subscribe("mouse.entered", function()
   media:set({
     background = {
-      color = colors.with_alpha(colors.arch_blue, 0.8)
+      color = colors.fill_hover
     }
   })
 end)
@@ -152,7 +152,7 @@ end)
 media:subscribe("mouse.exited", function()
   media:set({
     background = {
-      color = colors.arch_blue
+      color = colors.fill
     }
   })
 end)

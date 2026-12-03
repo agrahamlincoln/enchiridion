@@ -11,12 +11,11 @@ local icons = {
     disk = "􀥾",
     clipboard = "􀉄",
 
-    -- Bluetooth is a private SF Symbol with no font character in SF Pro.
-    -- Uses NerdFont glyphs; the bluetooth widget overrides icon.font.
+    -- SF Pro has no Bluetooth rune; radio waves and headphones stand in.
     bluetooth = {
-      on = "󰂯",
-      off = "󰂲",
-      connected = "󰂱",
+      on = "􀌙",
+      off = "􀌙",
+      connected = "􀑈",
     },
     brightness = {
       full = "􀆮",

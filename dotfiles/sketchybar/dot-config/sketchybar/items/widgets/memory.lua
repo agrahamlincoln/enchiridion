@@ -17,22 +17,22 @@ local memory = sbar.add("item", "widgets.memory", {
   update_freq = 10,
   icon = {
     string = icons.memory,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 12 },
     padding_left = 8,
     padding_right = 4,
   },
   label = {
     string = "0%",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.numbers, size = 12 },
     padding_left = 4,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
     drawing = true,
     border_width = 0,
   },
@@ -45,20 +45,18 @@ local mem_detail = sbar.add("item", {
     string = "Used / Total:",
     width = popup_width / 2,
     align = "left",
-    color = colors.arch_text,
+    color = colors.label,
   },
   label = {
     string = "? / ? GiB",
     width = popup_width / 2,
     align = "right",
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = {
-    color = colors.arch_mine_shaft,
+    color = colors.fill,
     corner_radius = 8,
     height = 30,
-    border_width = 1,
-    border_color = colors.arch_alt_bg,
   },
 })
 
@@ -78,9 +76,9 @@ memory:subscribe({ "routine", "system_woke" }, function()
       pct = math.floor((used_gib / total_mem_gib) * 100 + 0.5)
     end
 
-    local color = colors.arch_text
+    local color = colors.label
     if pct >= 90 then
-      color = colors.arch_urgent
+      color = colors.red
     elseif pct >= 80 then
       color = colors.orange
     elseif pct >= 60 then
@@ -118,9 +116,9 @@ memory:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     memory:set({
       background = {
-        color = colors.arch_blue,
-        corner_radius = 10,
-        height = 24,
+        color = colors.fill_hover,
+        corner_radius = 11,
+        height = 22,
         border_width = 0,
         drawing = true,
       },
@@ -132,9 +130,9 @@ memory:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     memory:set({
       background = {
-        color = colors.arch_alt_bg,
-        corner_radius = 10,
-        height = 24,
+        color = colors.fill,
+        corner_radius = 11,
+        height = 22,
         border_width = 0,
         drawing = true,
       },

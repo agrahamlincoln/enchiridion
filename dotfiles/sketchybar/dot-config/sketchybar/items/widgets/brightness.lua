@@ -9,22 +9,22 @@ local brightness = sbar.add("item", "widgets.brightness", {
   update_freq = 15,
   icon = {
     string = icons.brightness.full,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 14 },
     padding_left = 8,
     padding_right = 8,
   },
   label = {
     string = "100%",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.numbers, size = 12 },
     padding_left = 8,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
 })
 
@@ -96,10 +96,10 @@ brightness:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     brightness:set({
       background = {
-        color = colors.arch_blue,
+        color = colors.fill_hover,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       },
     })
   end)
@@ -109,10 +109,10 @@ brightness:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     brightness:set({
       background = {
-        color = colors.arch_alt_bg,
+        color = colors.fill,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       },
     })
   end)

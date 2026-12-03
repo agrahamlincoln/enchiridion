@@ -5,14 +5,14 @@ local colors = require("colors")
 local clock = sbar.add("item", "widgets.clock", {
   position = "right",
   icon = {
-    string = "󰥔", -- Clock icon
-    color = colors.arch_text,
+    string = "􀐫",
+    color = colors.label,
     font = { size = 14 },
     padding_left = 8,
     padding_right = 8,
   },
   label = {
-    color = colors.arch_text,
+    color = colors.label,
     padding_left = 8,
     padding_right = 8,
     font = {
@@ -23,9 +23,9 @@ local clock = sbar.add("item", "widgets.clock", {
   },
   update_freq = 30,
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
 })
 
@@ -41,15 +41,11 @@ local date_popup = sbar.add("item", {
   position = "popup." .. clock.name,
   width = popup_width,
   align = "center",
-  icon = {
-    string = "📅",
-    font = { size = 16 },
-    color = colors.arch_blue,
-  },
+  icon = { drawing = false },
   label = {
     string = "Today",
     font = { size = 14, style = settings.font.style_map["Bold"] },
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = { drawing = false }
 })
@@ -65,7 +61,7 @@ local full_date = sbar.add("item", {
     string = "Loading...",
     align = "center",
     font = { size = 12 },
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = { drawing = false }
 })
@@ -105,10 +101,10 @@ clock:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     clock:set({
       background = {
-        color = colors.arch_blue,
+        color = colors.fill_hover,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)
@@ -118,10 +114,10 @@ clock:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     clock:set({
       background = {
-        color = colors.arch_alt_bg,
+        color = colors.fill,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)
@@ -129,6 +125,6 @@ end)
 
 -- Initialize
 clock:set({
-  icon = "󰥔",
+  icon = "􀐫",
   label = os.date("%H:%M")
 })

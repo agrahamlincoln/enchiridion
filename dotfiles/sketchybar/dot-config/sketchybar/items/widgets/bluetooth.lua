@@ -2,10 +2,6 @@ local icons = require("icons")
 local colors = require("colors")
 local settings = require("settings")
 
--- Bluetooth is a private SF Symbol with no Unicode character in SF Pro.
--- Override icon font to Hack Nerd Font which has bluetooth glyphs.
-local bt_icon_font = "Hack Nerd Font Mono"
-
 local bluetooth = sbar.add("item", "widgets.bluetooth", {
   position = "right",
   padding_left = 2,
@@ -13,23 +9,23 @@ local bluetooth = sbar.add("item", "widgets.bluetooth", {
   update_freq = 30,
   icon = {
     string = icons.bluetooth.on,
-    color = colors.arch_text,
-    font = { family = bt_icon_font, size = 14 },
+    color = colors.label,
+    font = { size = 14 },
     padding_left = 6,
     padding_right = 0,
   },
   label = {
     string = "BT",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.text, size = 12 },
     max_chars = 22,
     padding_left = 4,
     padding_right = 6,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
 })
 
@@ -41,11 +37,11 @@ local function update_bluetooth()
       bluetooth:set({
         icon = {
           string = icons.bluetooth.off,
-          color = colors.arch_urgent,
+          color = colors.red,
         },
         label = {
           string = "Off",
-          color = colors.arch_urgent,
+          color = colors.red,
         },
       })
       return
@@ -88,11 +84,11 @@ local function update_bluetooth()
       bluetooth:set({
         icon = {
           string = icons.bluetooth.connected,
-          color = colors.arch_text,
+          color = colors.label,
         },
         label = {
           string = label,
-          color = colors.arch_text,
+          color = colors.label,
         },
       })
     else
@@ -120,10 +116,10 @@ bluetooth:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     bluetooth:set({
       background = {
-        color = colors.arch_blue,
+        color = colors.fill_hover,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       },
     })
   end)
@@ -133,10 +129,10 @@ bluetooth:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     bluetooth:set({
       background = {
-        color = colors.arch_alt_bg,
+        color = colors.fill,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       },
     })
   end)

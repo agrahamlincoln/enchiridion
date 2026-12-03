@@ -14,22 +14,22 @@ local wifi = sbar.add("item", "widgets.wifi", {
   padding_right = 2,
   icon = {
     string = icons.wifi.connected,
-    color = colors.arch_text,
+    color = colors.label,
     font = { size = 14 },
     padding_left = 8,
     padding_right = 8,
   },
   label = {
     string = "WiFi",
-    color = colors.arch_text,
+    color = colors.label,
     font = { family = settings.font.text, size = 12 },
     padding_left = 8,
     padding_right = 8,
   },
   background = {
-    color = colors.arch_alt_bg,
-    corner_radius = 10,
-    height = 24,
+    color = colors.fill,
+    corner_radius = 11,
+    height = 22,
   },
 })
 
@@ -42,7 +42,7 @@ local ssid = sbar.add("item", {
       style = settings.font.style_map["Bold"]
     },
     string = icons.wifi.router,
-    color = colors.arch_text,
+    color = colors.label,
   },
   width = popup_width,
   align = "center",
@@ -53,7 +53,7 @@ local ssid = sbar.add("item", {
     },
     max_chars = 18,
     string = "????????????",
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = { drawing = false }
 })
@@ -64,14 +64,14 @@ local hostname = sbar.add("item", {
     align = "left",
     string = "Hostname:",
     width = popup_width / 2,
-    color = colors.arch_text,
+    color = colors.label,
   },
   label = {
     max_chars = 20,
     string = "????????????",
     width = popup_width / 2,
     align = "right",
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = { drawing = false }
 })
@@ -82,13 +82,13 @@ local ip = sbar.add("item", {
     align = "left",
     string = "IP:",
     width = popup_width / 2,
-    color = colors.arch_text,
+    color = colors.label,
   },
   label = {
     string = "???.???.???.???",
     width = popup_width / 2,
     align = "right",
-    color = colors.arch_text,
+    color = colors.label,
   },
   background = { drawing = false }
 })
@@ -101,11 +101,11 @@ wifi:subscribe({"wifi_change", "system_woke"}, function(env)
     wifi:set({
       icon = {
         string = connected and icons.wifi.connected or icons.wifi.disconnected,
-        color = connected and colors.arch_text or colors.arch_urgent,
+        color = connected and colors.label or colors.red,
       },
       label = {
         string = connected and "WiFi" or "No WiFi",
-        color = connected and colors.arch_text or colors.arch_urgent,
+        color = connected and colors.label or colors.red,
       }
     })
   end)
@@ -142,10 +142,10 @@ wifi:subscribe("mouse.entered", function()
   sbar.animate("tanh", 10, function()
     wifi:set({
       background = {
-        color = colors.arch_blue,
+        color = colors.fill_hover,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)
@@ -155,10 +155,10 @@ wifi:subscribe("mouse.exited", function()
   sbar.animate("tanh", 10, function()
     wifi:set({
       background = {
-        color = colors.arch_alt_bg,
+        color = colors.fill,
         border_width = 0,
-        corner_radius = 10,
-        height = 24,
+        corner_radius = 11,
+        height = 22,
       }
     })
   end)

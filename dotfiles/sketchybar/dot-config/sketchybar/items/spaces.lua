@@ -13,25 +13,25 @@ for i = 1, 10, 1 do
       string = i,
       padding_left = 15,
       padding_right = 8,
-      color = colors.arch_text,
-      highlight_color = colors.arch_mine_shaft,
+      color = colors.label,
+      highlight_color = colors.on_accent,
     },
     label = {
       padding_right = 20,
-      color = colors.arch_text,
-      highlight_color = colors.arch_mine_shaft,
+      color = colors.label,
+      highlight_color = colors.on_accent,
       font = "sketchybar-app-font:Regular:16.0",
       y_offset = -1,
     },
     padding_right = 1,
     padding_left = 1,
     background = {
-      color = colors.arch_alt_bg,
+      color = colors.fill,
       border_width = 0,
-      height = 24,
-      corner_radius = 10,
+      height = 22,
+      corner_radius = 11,
     },
-    popup = { background = { border_width = 2, border_color = colors.arch_alt_bg, corner_radius = 7 } }
+    popup = { background = { border_width = 2, border_color = colors.fill, corner_radius = 7 } }
   })
 
   spaces[i] = space
@@ -63,14 +63,14 @@ for i = 1, 10, 1 do
     space:set({
       icon = {
         highlight = selected,
-        color = selected and colors.arch_mine_shaft or colors.arch_text
+        color = selected and colors.on_accent or colors.label
       },
       label = {
         highlight = selected,
-        color = selected and colors.arch_mine_shaft or colors.arch_text
+        color = selected and colors.on_accent or colors.label
       },
       background = {
-        color = selected and colors.arch_blue or colors.arch_alt_bg
+        color = selected and colors.accent or colors.fill
       }
     })
   end)
@@ -96,10 +96,10 @@ for i = 1, 10, 1 do
       sbar.animate("tanh", 10, function()
         space:set({
           background = {
-            color = colors.arch_blue,
+            color = colors.fill_hover,
             border_width = 0,
-            corner_radius = 10,
-            height = 24,
+            corner_radius = 11,
+            height = 22,
           }
         })
       end)
@@ -112,10 +112,10 @@ for i = 1, 10, 1 do
       sbar.animate("tanh", 10, function()
         space:set({
           background = {
-            color = colors.arch_alt_bg,
+            color = colors.fill,
             border_width = 0,
-            corner_radius = 10,
-            height = 24,
+            corner_radius = 11,
+            height = 22,
           }
         })
       end)
@@ -134,7 +134,7 @@ local spaces_indicator = sbar.add("item", {
   icon = {
     padding_left = 8,
     padding_right = 9,
-    color = colors.arch_text,
+    color = colors.label,
     string = icons.switch.on,
   },
   label = {
@@ -142,12 +142,12 @@ local spaces_indicator = sbar.add("item", {
     padding_left = 0,
     padding_right = 8,
     string = "Spaces",
-    color = colors.arch_mine_shaft,
+    color = colors.label,
   },
   background = {
-    color = colors.with_alpha(colors.arch_text, 0.0),
-    border_color = colors.with_alpha(colors.arch_alt_bg, 0.0),
-    corner_radius = 10,
+    color = colors.with_alpha(colors.fill_hover, 0.0),
+    border_color = colors.with_alpha(colors.fill, 0.0),
+    corner_radius = 11,
   }
 })
 
@@ -186,7 +186,7 @@ spaces_indicator:subscribe("mouse.entered", function(env)
         color = { alpha = 1.0 },
         border_color = { alpha = 1.0 },
       },
-      icon = { color = colors.arch_mine_shaft },
+      icon = { color = colors.label },
       label = { width = "dynamic" }
     })
   end)
@@ -199,7 +199,7 @@ spaces_indicator:subscribe("mouse.exited", function(env)
         color = { alpha = 0.0 },
         border_color = { alpha = 0.0 },
       },
-      icon = { color = colors.arch_text },
+      icon = { color = colors.label },
       label = { width = 0, }
     })
   end)
