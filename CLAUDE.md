@@ -36,13 +36,16 @@ with `require`:
 - **Host type** (`~/.config/hypr/host-type`): `desktop` or `laptop` — gaps, touchpad, visual effects
 - **Keyboard layout** (`~/.config/hypr/kb-layout`): `dvorak` or `qwerty` — keybinds and `kb_variant`
 
-Edit the source files in `hosts/<type>/` and `hosts/<layout>/`. Hyprland's config is Lua (`hyprland.lua`) — the `.conf` format is removed in Hyprland 0.57.
+Edit the source files in `hosts/<type>/` and `hosts/<layout>/`. Hyprland reads Lua only (`hyprland.lua`); it has no `.conf` format.
 
-### Display-Adaptive Configuration
+### Multi-Machine Portability
 
-Configs adapt to screen size rather than hostname. The pattern is to query effective display width (`resolution / scale`) and select a profile:
-- **Compact** (< 2000px effective) — icon-only with tooltips
-- **Full** (>= 2000px effective) — icons with text labels
+Configs work on every machine without hostname checks:
+
+- Adapt to effective display width (`resolution / scale`), not monitor names: **compact** (< 2000px) is icon-only with tooltips, **full** (>= 2000px) adds text labels.
+- Host type (`desktop`/`laptop`) controls gaps, blur and shadows, not machine identity.
+- Pixel values (wlogout margins, hyprlock sizing) must work from 1080p to 4K.
+- `setup.sh` auto-detects hardware (fingerprint, bluetooth, TPM, SOF audio) and configures only what is present.
 
 Tool-specific details live in subdirectory `CLAUDE.md` files (e.g., `dotfiles/hypr/CLAUDE.md`, `dotfiles/wayle/CLAUDE.md`).
 
@@ -74,33 +77,18 @@ Full color palette, semantic roles, attention-hierarchy rationale, and visual to
 
 ### Behavioral UX Principles
 
-- **Power button** opens a power menu (wlogout), never instant shutdown. Configured via logind drop-in, handled by Hyprland keybind.
-- **Notifications** go through Wayle's built-in notification daemon. Any action that benefits from user feedback (screenshots, errors) should use `notify-send`.
-- **Dark mode** is signaled to all apps: `GTK_THEME=Adwaita:dark` env var, `prefer-dark` gsettings, GTK3/GTK4 `settings.ini`.
-- **Fingerprint auth** only works reliably through hyprlock's native D-Bus (parallel with password) and sudo PAM (with timeout fallback). Never add `pam_fprintd` to `system-auth` or display manager PAM — it blocks.
-- **Boot should be quiet** (`quiet loglevel=3 systemd.show_status=auto`) — errors and LUKS prompts still show, but normal startup is silent.
-- **TPM2 auto-unlocks** LUKS root when available, so users only type their password once (at login). Passphrase is kept as fallback.
-
-### Multi-Machine Portability
-
-All configs must work across different machines without hostname checks:
-
-- Use display-adaptive thresholds (effective pixel width) not hardcoded monitor names
-- Host-type settings (`desktop`/`laptop`) control gaps, blur, shadows — not machine identity
-- Pixel values in wlogout margins, hyprlock sizing, etc. should be reasonable across 1080p–4K
-- The installer (`setup.sh`) auto-detects hardware (fingerprint, bluetooth, TPM, SOF audio) and only configures what's present
+- **Power button** opens a power menu (wlogout), never instant shutdown. A logind drop-in hands it to a Hyprland keybind.
+- **Notifications** go through Wayle's built-in notification daemon. Any action that benefits from user feedback (screenshots, errors) sends `notify-send`.
+- **Fingerprint auth** works reliably only through hyprlock's native D-Bus (parallel with password) and sudo PAM (with timeout fallback). Never add `pam_fprintd` to `system-auth` or display manager PAM: it blocks.
+- Dark mode, quiet boot and TPM2 unlock: `docs/design-system.md`.
 
 ## Development Patterns
 
-- `setup.sh` is idempotent — safe to run multiple times
-- Use `grep -q` for idempotent file modifications
-- Platform detection uses `uname` to branch Linux/Darwin behavior
-- System config changes use drop-in directories (e.g. `/etc/systemd/logind.conf.d/`) to survive package upgrades
-- PAM changes go in per-service files (`/etc/pam.d/sudo`), not in global `system-auth`
+- `setup.sh` is idempotent: keep every change safe to run twice (`grep -q` before appending). It branches Linux/Darwin on `uname`.
+- PAM changes go in per-service files (`/etc/pam.d/sudo`), not in global `system-auth`.
 
 ## Validation
 
-Beyond the standard formatter/syntax checks:
 - Hyprland: `hyprctl reload` to test config changes live
 - GTK theme: open `thunar` or `pavucontrol` to verify dark mode and icon theme
 - Notifications: `notify-send "Test" "message"` to verify Wayle's notification daemon is running

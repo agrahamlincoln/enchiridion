@@ -59,3 +59,9 @@ Used consistently across all UI components. Do not deviate without updating all 
 | Font (GTK apps) | `Inter 11` |
 | Cursor size | `32` |
 | Icon theme | `Papirus-Dark` |
+
+## System Behavior
+
+- **Dark mode** reaches every app three ways: the `GTK_THEME=Adwaita:dark` env var, the `prefer-dark` gsettings key, and the GTK3/GTK4 `settings.ini`.
+- **Boot is quiet** (`quiet loglevel=3 systemd.show_status=auto`). Errors and LUKS prompts still show; normal startup prints nothing.
+- **TPM2 auto-unlocks** the LUKS root when the machine has a TPM, so the user types a password once, at login. The passphrase stays as a fallback.

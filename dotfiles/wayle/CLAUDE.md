@@ -18,6 +18,8 @@ The base config represents laptop defaults. Desktop overrides are applied via `s
 
 **Important:** `config.toml` is regenerated on every launch. Never edit it directly — changes will be lost.
 
+Running any wayle binary also writes generated files into this directory (`schema.json`, `themes/schema.json`, `tombi.toml`, a `styles/index.scss` stub), so they show up as changes in this repo. They are not breakage. Add new generated files to `.gitignore` rather than commit them. `styles/` and `themes/*.toml` hold user content.
+
 ## Icons
 
 Wayle uses GTK symbolic SVG icons, not Nerd Font glyphs. Icons are installed to `~/.local/share/wayle/icons/` on first launch via `wayle icons setup` (bundled icons from package) and `wayle icons install` (CDN icons from lucide, tabler, simple-icons).

@@ -94,6 +94,10 @@ checked without touching the live session.
 
 Wallpapers are handled by **wpaperd** (launched from `hyprland.lua`'s startup hook), configured in `dotfiles/wpaperd/dot-config/wpaperd/config.toml`. wpaperd natively cycles through a directory (`~/Images/Wallpapers`) on a timer. hyprpaper was used previously but has **no rotation feature** — it only assigns one static image per monitor — so directory cycling never worked with it. Do not reintroduce hyprpaper for rotation.
 
+## Night-light
+
+Night-light is a manual toggle: the hyprsunset daemon starts off (`hyprsunset --identity`), and Wayle's `[modules.hyprsunset]` button switches it over `hyprctl hyprsunset` IPC. Don't add automatic scheduling (time profiles, sun position, `profile {}` blocks). A scheduler re-asserts the temperature and makes the toggle feel broken.
+
 ## Colors
 
 All colors in hyprlock and other Hypr configs should use the shared palette defined in the root `CLAUDE.md`. The accent color is Arch Blue (`#1793d1`), surfaces use `#333333`, and status colors (red, green, yellow) come from the Tailwind ANSI palette.
