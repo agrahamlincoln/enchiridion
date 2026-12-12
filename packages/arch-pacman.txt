@@ -26,6 +26,9 @@ hyprsunset
 xdg-desktop-portal-hyprland
 wpaperd
 
+# Lock screen wallpaper analysis (hypr/lock.py)
+python-pillow
+
 # Desktop utilities
 wofi
 thunar

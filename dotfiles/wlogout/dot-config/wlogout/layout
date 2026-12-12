@@ -12,7 +12,7 @@
 }
 {
     "label" : "lock",
-    "action" : "bash -c 'killall wlogout; sleep 0.1; grim /tmp/hyprlock-bg.png; loginctl lock-session'",
+    "action" : "bash -c 'killall wlogout; sleep 0.1; loginctl lock-session'",
     "text" : "Lock",
     "keybind" : "l"
 }

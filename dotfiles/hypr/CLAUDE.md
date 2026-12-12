@@ -92,7 +92,18 @@ checked without touching the live session.
 
 ## Wallpapers
 
-Wallpapers are handled by **wpaperd** (launched from `hyprland.lua`'s startup hook), configured in `dotfiles/wpaperd/dot-config/wpaperd/config.toml`. wpaperd natively cycles through a directory (`~/Images/Wallpapers`) on a timer. hyprpaper was used previously but has **no rotation feature** — it only assigns one static image per monitor — so directory cycling never worked with it. Do not reintroduce hyprpaper for rotation.
+Wallpapers are handled by **wpaperd** (launched from `hyprland.lua`'s startup hook), configured in `dotfiles/wpaperd/dot-config/wpaperd/config.toml`. wpaperd natively cycles through the active bijutsu pack (`~/.local/share/bijutsu/packs/.active`) on a timer. hyprpaper was used previously but has **no rotation feature** — it only assigns one static image per monitor — so directory cycling never worked with it. Do not reintroduce hyprpaper for rotation.
+
+## Lock Screen
+
+hypridle's `lock_cmd` runs `lock.py`, so every lock goes through `loginctl lock-session`. The script pauses wpaperd, writes a hyprlock config for the current monitors to `$XDG_RUNTIME_DIR/hyprlock/`, and resumes wpaperd after the unlock.
+
+- **Clock color is measured per wallpaper.** White if it reads on the image, else near-black if the area is evenly bright, else white over a gradient just strong enough for 3:1 contrast.
+- **hyprlock ignores monitor scale.** Font and pixel sizes are physical pixels, so `lock.py` scales them from a 2256x1504 reference. `hyprlock.conf` uses percentages.
+- **`hyprlock.conf` alone is the fallback**: dark, with a password field that appears on typing. Any styling failure must still lock.
+- **The unlock fade needs two settings together**: `general:compositor_fade` in `hyprlock.conf` and `misc.session_lock_xray` in `hyprland.lua`. Without xray, Hyprland draws black under the lock and the fade goes through black. With it, the desktop is drawn under the lock, so every monitor's lock background must stay opaque. hyprlock 0.9.8's own client-side fade never blends in the desktop.
+
+`pkill -USR1 hyprlock` unlocks, which helps when testing a change.
 
 ## Night-light
 

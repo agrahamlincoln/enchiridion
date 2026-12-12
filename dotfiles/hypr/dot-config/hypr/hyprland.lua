@@ -39,7 +39,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("~/.config/wayle/wayle.sh")
     -- Requires phinger cursors (paru -S phinger-cursors).
     hl.exec_cmd([[hyprctl setcursor "Phinger Cursors (light)" 32]])
-    -- Wallpaper daemon; cycles ~/Images/Wallpapers (see ~/.config/wpaperd/config.toml).
+    -- Wallpaper daemon; cycles the active bijutsu pack (see ~/.config/wpaperd/config.toml).
     hl.exec_cmd("wpaperd")
     hl.exec_cmd("hypridle")
     -- Touchpad tap visual feedback (opt-in: touch ~/.config/hypr/tap-indicator-enabled).
@@ -113,6 +113,9 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,     -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
+        -- Keep drawing the desktop under hyprlock, so unlocking can fade into it
+        -- (general:compositor_fade in hyprlock.conf).
+        session_lock_xray       = true,
     },
 })
 
