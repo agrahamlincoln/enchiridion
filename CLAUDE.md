@@ -89,6 +89,7 @@ Full color palette, semantic roles, attention-hierarchy rationale, and visual to
 
 ## Validation
 
+- Sandbox VM: try a change in a throwaway Arch guest and screenshot it on both display profiles before it reaches a real machine. Use the `sandbox` skill (`sandbox/sandbox.sh`).
 - Hyprland: `hyprctl reload` to test config changes live
 - GTK theme: open `thunar` or `pavucontrol` to verify dark mode and icon theme
 - Notifications: `notify-send "Test" "message"` to verify Wayle's notification daemon is running

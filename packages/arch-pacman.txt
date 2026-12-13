@@ -82,3 +82,5 @@ python-gobject
 python-cairo
 libinput-tools
 
+# Sandbox VM for trying changes before they reach a real machine (sandbox/sandbox.sh)
+qemu-desktop
