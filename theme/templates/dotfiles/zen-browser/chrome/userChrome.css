@@ -1,0 +1,97 @@
+/* Generated from theme/templates/dotfiles/zen-browser/chrome/userChrome.css. Edit that file, then run theme/render.py. */
+/* Enchiridion — Zen Browser Theme
+ * Applies the shared Enchiridion color palette to Zen Browser.
+ * Canonical color source: kitty.conf
+ *
+ * Symlinked into the active Zen profile's chrome/ directory by setup.sh.
+ */
+
+:root {
+  /* ── Accent ─────────────────────────────────────────────────────────── */
+  --zen-primary-color: @{color.accent} !important; /* Arch Blue */
+
+  /* ── Browser chrome backgrounds ─────────────────────────────────────── */
+  --zen-main-browser-background: @{color.bg} !important;
+  --zen-main-browser-background-toolbar: @{color.bg} !important;
+  --lwt-accent-color: @{color.bg} !important;
+  --toolbar-bgcolor: @{color.bg} !important;
+  --arrowpanel-background: @{color.bg} !important;
+
+  /* ── Text / foreground ──────────────────────────────────────────────── */
+  --toolbar-color: @{color.fg} !important;
+  --lwt-text-color: @{color.fg} !important;
+  --arrowpanel-color: @{color.fg} !important;
+
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
+  --zen-colors-primary: @{color.surface} !important;           /* Surface */
+  --zen-colors-secondary: @{color.surface_low} !important;          /* Black normal */
+  --zen-colors-tertiary: @{color.bg} !important;           /* Background */
+  --tab-selected-bgcolor: @{color.surface} !important;          /* Surface */
+  --zen-colors-input-bg: @{color.surface_low} !important;
+
+  /* ── Borders ────────────────────────────────────────────────────────── */
+  --zen-colors-border: @{color.border} !important;             /* Bright black */
+  --zen-colors-border-contrast: @{color.surface_alt} !important;    /* Alt surface */
+
+  /* ── Hover / interaction ────────────────────────────────────────────── */
+  --zen-colors-hover-bg: @{color.surface_alt} !important;           /* Alt surface */
+  --zen-toolbar-element-bg-hover: @{color.surface_alt} !important;
+
+  /* ── URL bar ────────────────────────────────────────────────────────── */
+  --zen-urlbar-background: @{color.surface_low} !important;
+  --toolbar-field-background-color: @{color.surface_low} !important;
+  --toolbar-field-color: @{color.fg} !important;
+  --toolbar-field-focus-background-color: @{color.surface} !important;
+  --toolbar-field-focus-color: @{color.fg} !important;
+
+  /* ── Sidebar ────────────────────────────────────────────────────────── */
+  --lwt-sidebar-background-color: @{color.bg} !important;
+  --lwt-sidebar-text-color: @{color.fg} !important;
+  --sidebar-text-color: @{color.fg} !important;
+
+  /* ── New tab page ───────────────────────────────────────────────────── */
+  --newtab-background-color: @{color.bg} !important;
+  --newtab-background-color-secondary: @{color.surface_low} !important;
+  --newtab-text-primary-color: @{color.fg} !important;
+  --newtab-wordmark-color: @{color.fg} !important;
+  --newtab-primary-action-background: @{color.accent} !important;
+  --newtab-element-hover-color: @{color.surface_alt} !important;
+
+  /* ── Focus / accent ─────────────────────────────────────────────────── */
+  --focus-outline-color: @{color.accent} !important;
+  --color-accent-primary: @{color.accent} !important;
+  --color-accent-primary-hover: @{color.accent_hover} !important;    /* Bright blue */
+  --color-accent-primary-active: @{color.accent_active} !important;   /* Blue normal */
+
+  /* ── Tabs ───────────────────────────────────────────────────────────── */
+  --tab-selected-textcolor: @{color.fg} !important;
+
+  /* ── Derived colors Zen computes from primary ───────────────────────── */
+  --zen-colors-primary-foreground: @{color.fg} !important;
+  --in-content-accent-color: @{color.accent} !important;
+  --in-content-primary-button-background: @{color.accent} !important;
+  --in-content-primary-button-background-hover: @{color.accent_hover} !important;
+  --in-content-primary-button-background-active: @{color.accent_active} !important;
+}
+
+/* ── Override Zen gradient overlay with solid background ────────────── */
+
+#zen-browser-background {
+  --zen-main-browser-background: @{color.bg} !important;
+  --zen-primary-color: @{color.accent} !important;
+}
+
+#zen-toolbar-background {
+  --zen-main-browser-background-toolbar: @{color.bg} !important;
+  --zen-primary-color: @{color.accent} !important;
+}
+
+.zen-browser-generic-background::after,
+.zen-browser-generic-background::before {
+  background: @{color.bg} !important;
+  opacity: 1 !important;
+}
+
+.zen-browser-grain {
+  display: none !important;
+}

@@ -111,4 +111,4 @@ Night-light is a manual toggle: the hyprsunset daemon starts off (`hyprsunset --
 
 ## Colors
 
-All colors in hyprlock and other Hypr configs should use the shared palette defined in the root `CLAUDE.md`. The accent color is Arch Blue (`#1793d1`), surfaces use `#333333`, and status colors (red, green, yellow) come from the Tailwind ANSI palette.
+All colors in hyprlock and other Hypr configs come from the design tokens (`theme/tokens.toml`, see root `CLAUDE.md`): `hyprlock.conf` is rendered from its template, `appearance.lua` reads `tokens.lua` for borders, gaps, rounding and effects, and `lock.py` reads `tokens.json`. The accent color is Arch Blue (`#1793d1`), surfaces use `#333333`, and status colors (red, green, yellow) come from the Tailwind ANSI palette.

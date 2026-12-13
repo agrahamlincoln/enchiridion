@@ -1,5 +1,5 @@
-/* Compact dropdown style for the waybar scale picker.
- * Matches the waybar pill aesthetic — tight padding, soft UI font. */
+/* Generated from theme/templates/dotfiles/wofi/dot-config/wofi/scale-menu.css. Edit that file, then run theme/render.py. */
+/* Compact dropdown style for the display scale picker: tight padding, UI font. */
 
 window {
   background-color: #333333;

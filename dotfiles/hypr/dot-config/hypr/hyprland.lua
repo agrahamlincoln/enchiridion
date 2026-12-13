@@ -66,9 +66,10 @@ hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 ---- LOOK AND FEEL ----
 -----------------------
 
--- Host-specific settings (laptop vs desktop): monitors, input, gaps,
--- decoration and visual effects.
+-- Host-specific settings (laptop vs desktop): monitors and input. Borders,
+-- gaps, rounding and effects come from the design tokens in appearance.lua.
 require("hosts." .. host.host_type .. ".settings")
+require("appearance")
 
 hl.config({
     animations = {

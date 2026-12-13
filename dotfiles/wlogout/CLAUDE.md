@@ -9,7 +9,7 @@ The sleep button runs `systemctl suspend-then-hibernate` — sleeps now, hands o
 ## Key Files
 
 - `dot-config/wlogout/layout` - Button definitions
-- `dot-config/wlogout/style.css` - Styling (Arch Blue theme, transparent backgrounds)
+- `dot-config/wlogout/style.css` - Styling, rendered from `theme/templates/` (edit the template; see Design Tokens in root `CLAUDE.md`)
 - `dot-config/wlogout/icons/` - Custom SVG icons themed to match the shared palette
 
 ## Custom Icons

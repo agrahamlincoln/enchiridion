@@ -4,7 +4,7 @@ Canonical reference for colors, semantic roles, and visual tokens shared across 
 
 ## Color Palette
 
-All configs share a unified palette derived from Tailwind CSS colors. The canonical source is `kitty.conf`. When adding or modifying colors in any config, use values from this palette — do not introduce one-off hex values.
+All configs share a unified palette derived from Tailwind CSS colors. The canonical source is `theme/tokens.toml`, which `theme/render.py` renders into each config (see Design Tokens in `CLAUDE.md`). Use a token in a template; do not introduce one-off hex values. The tables below describe the roles; the token file holds the values.
 
 | Role     | Normal  | Bright  |
 |----------|---------|---------|
@@ -17,13 +17,22 @@ All configs share a unified palette derived from Tailwind CSS colors. The canoni
 | Cyan     | #06b6d4 | #22d3ee |
 | White    | #d4d4d8 | #e7e5e4 |
 
-Additional shared values:
-- **Background**: `#0a0a0a`
-- **Foreground**: `#d6d3d1`
-- **Accent (Arch Blue)**: `#1793d1`
-- **Amber (Warning)**: `#d97706`
-- **Surface**: `#333333`
-- **Alt Surface**: `#444444`
+The terminal palette above is the `[ansi]` table. The `[color]` table holds the UI roles:
+
+| Token | Value | Use |
+|---|---|---|
+| `color.bg` | `#0a0a0a` | Window and panel background |
+| `color.surface_low` | `#292524` | Input fields and secondary boxes (Zen) |
+| `color.elevated` | `#2a2a2a` | Raised panels (Wayle) |
+| `color.surface` | `#333333` | Containers, inactive borders |
+| `color.surface_alt` | `#444444` | Hover, selection |
+| `color.border` | `#525252` | Quiet borders |
+| `color.fg` | `#d6d3d1` | Text |
+| `color.fg_muted` | `#a8a29e` | Secondary text |
+| `color.fg_strong` | `#ffffff` | Text on the accent, lock screen text |
+| `color.accent` | `#1793d1` | Arch Blue: active, selected, focus |
+| `color.critical` / `warning` / `success` / `info` | `#f43f5e` / `#d97706` / `#22c55e` / `#3b82f6` | State colors |
+| `color.lock_indicator` | `#fcd34d` | Caps lock and num lock on the lock screen |
 
 ## Semantic Color Roles
 
@@ -47,15 +56,21 @@ Saturated color on dark backgrounds triggers involuntary pre-attentive orienting
 
 ## Visual Design Tokens
 
-Used consistently across all UI components. Do not deviate without updating all components listed in the cross-cutting checklist in `CLAUDE.md`.
+Defined in `theme/tokens.toml` and used through templates.
 
-| Token | Value |
+| Token | Value | Use |
+|---|---|---|
+| `radius.sm` / `md` / `lg` / `xl` | `6` / `8` / `10` / `16` | List rows / inputs / windows, menus and buttons / lock screen |
+| `border.width` / `border.emphasis` | `2` / `3` | Borders / lock screen password field |
+| `opacity.overlay` / `bar` | `0.8` / `0.85` | Power menu and lock hint / Wayle bar |
+| `motion.duration`, `motion.easing` | `0.3s`, `ease` | CSS transitions |
+| `font.ui` / `mono` / `icons` | `Inter` / `Fira Code` / `FiraCode Nerd Font` | UI text / terminal / icon fallback |
+| `host.desktop`, `host.laptop` | see file | Window gaps, rounding, shadow, blur and glow per host type |
+
+Not token-driven yet (set by hand):
+
+| Value | Setting |
 |---|---|
-| Border radius (standard) | `10px` |
-| Border radius (tight) | `6px` |
-| Border width | `2px` |
-| Transition duration | `0.3s ease` |
-| Font (UI) | `Inter` |
 | Font (GTK apps) | `Inter 11` |
 | Cursor size | `32` |
 | Icon theme | `Papirus-Dark` |

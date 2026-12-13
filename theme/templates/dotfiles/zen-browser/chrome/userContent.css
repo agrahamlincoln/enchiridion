@@ -1,0 +1,18 @@
+/* Generated from theme/templates/dotfiles/zen-browser/chrome/userContent.css. Edit that file, then run theme/render.py. */
+/* Enchiridion — Zen Browser Content Theme
+ * Styles internal pages (settings, about:*, new tab) to match the palette.
+ */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-background: @{color.bg} !important;
+    --in-content-page-color: @{color.fg} !important;
+    --in-content-text-color: @{color.fg} !important;
+    --in-content-box-background: @{color.surface_low} !important;
+    --in-content-primary-button-background: @{color.accent} !important;
+    --in-content-primary-button-background-hover: @{color.accent_hover} !important;
+    --in-content-primary-button-background-active: @{color.accent_active} !important;
+    --in-content-primary-button-text-color: @{color.bg} !important;
+    --background-color-box: @{color.surface_low} !important;
+  }
+}

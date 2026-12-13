@@ -59,19 +59,28 @@ Most changes touch multiple files. Before considering a change complete, check e
 
 | Change type | Files to check |
 |---|---|
-| **Color or font** | kitty.conf, wayle config.base.toml (palette), wofi style.css + scale-menu.css, wlogout style.css, hyprlock.conf + lock.py, GTK settings.ini, bash-prompt.sh |
-| **Border-radius or spacing** | wayle config.base.toml (rounding), wofi style.css, wlogout style.css, hyprlock.conf + lock.py, hyprland hosts/desktop + hosts/laptop settings |
+| **Color, font, border-radius or border width** | `theme/tokens.toml`, then `theme/render.py` (see Design Tokens). Not token-driven yet: GTK settings.ini, bash-prompt.sh, sketchybar |
+| **Spacing or padding** | wayle config.base.toml template (rounding), wofi and wlogout style.css templates, lock.py; window gaps are `[host.*]` tokens |
 | **Wlogout invocation** | hyprland.lua (keybind + XF86PowerOff), wayle config.base.toml (power module) |
 | **Suspend/hibernate** | hypridle.conf, wlogout layout, setup.sh (swap/hibernate + lid sections), logind + sleep.conf.d drop-ins |
 | **Screenshot workflow** | hyprland.lua keybinds (3 binds: Print, Super+Print, Super+Shift+Print) |
 | **New dotfiles package** | See "Adding a New Dotfiles Package" above |
 | **System config change** | `setup.sh` (for new installs), use drop-in files under `/etc/systemd/*.conf.d/` rather than editing main configs |
 
+### Design Tokens
+
+`theme/tokens.toml` is the single source of colors, fonts, radii, border widths, opacity and per-host gaps. `theme/render.py` renders it into each tool's config:
+
+- Files under `theme/templates/` mirror the repo tree and render to the same path. Those rendered files are committed and carry a "Generated from" header: **edit the template, never the rendered file.**
+- Hyprland reads `tokens.lua` (see `appearance.lua`) and `lock.py` reads `tokens.json`; both are generated in full.
+- After changing a token or template, run `theme/render.py` and commit the result. `theme/render.py --check` fails when a rendered file is stale.
+- A config that needs a shared value gets a template; do not hard-code a hex color, radius or font in a new file.
+
 ### Design System
 
-Full color palette, semantic roles, attention-hierarchy rationale, and visual tokens (border radius, fonts, cursor, icon theme) live in `docs/design-system.md`. Canonical color source is `kitty.conf`. Read that doc before any color or visual change. The always-on invariants:
+Semantic roles, attention-hierarchy rationale, and the token reference live in `docs/design-system.md`. Read that doc before any color or visual change. The always-on invariants:
 
-- **Arch Blue `#1793d1` is the only interactive accent.** Use palette values only — never one-off hex.
+- **Arch Blue `#1793d1` is the only interactive accent.** Use token values only — never one-off hex.
 - **Normal/good states are invisible** (default text color); color appears only when attention is needed.
 - **Warnings use amber `#d97706`, not yellow** — yellow outshines red (critical), breaking the urgency hierarchy.
 

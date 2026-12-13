@@ -1,3 +1,4 @@
+// Generated from theme/templates/dotfiles/zen-browser/user.js. Edit that file, then run theme/render.py.
 // Enchiridion — Zen Browser preferences
 // Symlinked into the active Zen profile by setup.sh.
 

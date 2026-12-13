@@ -1,0 +1,57 @@
+/* Generated from theme/templates/dotfiles/wofi/dot-config/wofi/style.css. Edit that file, then run theme/render.py. */
+/* wofi-style.css */
+* {
+  font-family: "@{font.ui}", "@{font.icons}", sans-serif;
+  font-size: @{font.size_ui}px;
+}
+
+window {
+  border: @{border.width}px solid @{color.accent};
+  border-radius: @{radius.lg}px;
+  background-color: @{color.bg};
+}
+
+#outer-box {
+  background-color: @{color.bg};
+}
+
+#input {
+  background-color: @{color.surface};
+  color: @{color.fg};
+  border-radius: @{radius.md}px;
+  padding: 8px 12px;
+  margin: 8px;
+}
+
+#scroll {
+  background-color: @{color.bg};
+}
+
+#inner-box {
+  background-color: @{color.bg};
+}
+
+#entry {
+  background-color: @{color.bg};
+  color: @{color.fg};
+  padding: 6px 12px;
+  border-radius: @{radius.sm}px;
+  margin: 2px 8px;
+}
+
+#entry:selected {
+  background-color: @{color.accent};
+  color: @{color.fg_strong};
+}
+
+#text {
+  color: @{color.fg};
+}
+
+#text:selected {
+  color: @{color.fg_strong};
+}
+
+img {
+  opacity: 1;
+}

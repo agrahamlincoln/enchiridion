@@ -1,0 +1,63 @@
+/* Generated from theme/templates/dotfiles/wlogout/dot-config/wlogout/style.css. Edit that file, then run theme/render.py. */
+/* wlogout style.css - Arch Linux themed power menu */
+
+* {
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window {
+    font-family: "@{font.ui}", "@{font.icons}", sans-serif;
+    font-size: @{font.size_ui}px;
+    color: @{color.fg_strong};
+    background-color: @{color.scrim | rgba:opacity.overlay};
+}
+
+button {
+    color: @{color.fg_strong};
+    font-size: @{font.size_title}px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    background-color: @{color.surface | rgba:opacity.overlay};
+    border: @{border.width}px solid @{color.surface};
+    margin: 5px;
+    border-radius: @{radius.lg}px;
+    transition: all @{motion.duration} @{motion.easing};
+}
+
+button:focus, button:active, button:hover {
+    background-color: @{color.accent | rgba:opacity.overlay};
+    border: @{border.width}px solid @{color.accent};
+    outline-style: none;
+}
+
+#lock {
+    background-image: url("icons/lock.svg");
+}
+
+#logout {
+    background-image: url("icons/logout.svg");
+}
+
+#sleep {
+    background-image: url("icons/sleep.svg");
+}
+
+#reboot {
+    background-image: url("icons/reboot.svg");
+}
+
+#shutdown {
+    background-image: url("icons/shutdown.svg");
+}
+
+button label {
+    font-weight: bold;
+    text-shadow: 1px 1px 3px @{color.scrim | rgba:opacity.overlay};
+}
+
+button:hover label {
+    text-shadow: 1px 1px 3px @{color.accent | rgba:opacity.overlay};
+}
