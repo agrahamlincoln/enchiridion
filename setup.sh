@@ -44,6 +44,10 @@ if [[ "$OS" == "Linux" ]]; then
 
     if ! command -v paru &>/dev/null; then
         echo "-> Building paru from AUR..."
+        # paru builds with cargo. Install rustup first, or makepkg pulls in the
+        # rust package, which conflicts with rustup from the package list.
+        sudo pacman -S --noconfirm --needed rustup
+        rustup default &>/dev/null || rustup default stable
         PARU_DIR="$(mktemp -d)"
         git clone https://aur.archlinux.org/paru.git "$PARU_DIR/paru"
         pushd "$PARU_DIR/paru" > /dev/null
@@ -488,6 +492,10 @@ if [[ "$OS" == "Darwin" ]]; then
         stow_target "$target"
     done
 else
+    # Create the user unit directory first. Otherwise stow links the whole of
+    # ~/.config/systemd into the hypr package, and every unit installed or
+    # enabled later is written into this repo.
+    mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
     for target in kitty hypr wayle wlogout zed vim wofi gtk wpaperd thumbnailers; do
         stow_target "$target"
     done
