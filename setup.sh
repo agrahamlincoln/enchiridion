@@ -583,6 +583,32 @@ if [[ "$OS" == "Linux" ]]; then
     else
         echo "- gsettings not available, skipping desktop theme."
     fi
+
+    # Login screen (ly): background, text, border and error colours from the
+    # design tokens. ly takes 0xSSRRGGBB, where SS is a style (01 = bold).
+    LY_CONFIG=/etc/ly/config.ini
+    TOKENS_JSON="$DOTFILES_DIR/hypr/dot-config/hypr/tokens.json"
+    if [[ -f "$LY_CONFIG" && -f "$TOKENS_JSON" ]]; then
+        ly_changed=0
+        while read -r ly_key ly_style ly_token; do
+            ly_value="0x${ly_style}$(jq -r ".color.${ly_token}" "$TOKENS_JSON" | tr -d '#' | tr 'a-f' 'A-F')"
+            if ! grep -q "^${ly_key} = ${ly_value}$" "$LY_CONFIG"; then
+                sudo sed -i "s/^${ly_key} = .*/${ly_key} = ${ly_value}/" "$LY_CONFIG"
+                ly_changed=1
+            fi
+        done <<'LY'
+bg 00 bg
+fg 00 fg
+border_fg 00 stroke_strong
+error_bg 00 bg
+error_fg 01 critical
+LY
+        if (( ly_changed )); then
+            echo "- Login screen colours set (shown at the next login)."
+        else
+            echo "- Login screen colours already set."
+        fi
+    fi
 fi
 
 # ── Default Image Viewer (Linux) ─────────────────────────────────────

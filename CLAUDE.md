@@ -59,7 +59,7 @@ Most changes touch multiple files. Before considering a change complete, check e
 
 | Change type | Files to check |
 |---|---|
-| **Color, font, border-radius or border width** | `theme/tokens.toml`, then `theme/render.py` (see Design Tokens). The bash prompt uses the terminal palette. Not token-driven yet: the macOS configs (sketchybar, borders), the ly greeter |
+| **Color, font, border-radius or border width** | `theme/tokens.toml`, then `theme/render.py` (see Design Tokens). The bash prompt uses the terminal palette. Not token-driven yet: the macOS configs (sketchybar, borders) |
 | **Spacing or padding** | `[space]` tokens in the templates; window gaps are `[host.*]` tokens. Values stay on the 4px grid (see Style in `docs/design-system.md`) |
 | **Wlogout invocation** | hyprland.lua (keybind + XF86PowerOff), wayle config.base.toml (power module) |
 | **Suspend/hibernate** | hypridle.conf, wlogout layout, setup.sh (swap/hibernate + lid sections), logind + sleep.conf.d drop-ins |
