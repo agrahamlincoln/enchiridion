@@ -59,7 +59,7 @@ Most changes touch multiple files. Before considering a change complete, check e
 
 | Change type | Files to check |
 |---|---|
-| **Color, font, border-radius or border width** | `theme/tokens.toml`, then `theme/render.py` (see Design Tokens). Not token-driven yet: GTK settings.ini, bash-prompt.sh, sketchybar |
+| **Color, font, border-radius or border width** | `theme/tokens.toml`, then `theme/render.py` (see Design Tokens). Not token-driven yet: bash-prompt.sh, the macOS configs (sketchybar, borders) |
 | **Spacing or padding** | `[space]` tokens in the templates; window gaps are `[host.*]` tokens. Values stay on the 4px grid (see Style in `docs/design-system.md`) |
 | **Wlogout invocation** | hyprland.lua (keybind + XF86PowerOff), wayle config.base.toml (power module) |
 | **Suspend/hibernate** | hypridle.conf, wlogout layout, setup.sh (swap/hibernate + lid sections), logind + sleep.conf.d drop-ins |
@@ -102,6 +102,6 @@ Semantic roles, attention-hierarchy rationale, and the token reference live in `
 
 - Sandbox VM: try a change in a throwaway Arch guest and screenshot it on both display profiles before it reaches a real machine. Use the `sandbox` skill (`sandbox/sandbox.sh`).
 - Hyprland: `hyprctl reload` to test config changes live
-- GTK theme: open `thunar` or `pavucontrol` to verify dark mode and icon theme
+- GTK theme: open `thunar` (GTK3) and `pavucontrol` (GTK4) to verify the palette, accent and icon theme
 - Notifications: `notify-send "Test" "message"` to verify Wayle's notification daemon is running
 - Screenshots: test all three Print key combos after any keybind changes

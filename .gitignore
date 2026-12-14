@@ -16,6 +16,10 @@ dotfiles/hypr/dot-config/hypr/tokens.lua
 dotfiles/kitty/dot-config/kitty/theme.conf
 dotfiles/wayle/dot-config/wayle/config.base.toml
 dotfiles/wlogout/dot-config/wlogout/style.css
+dotfiles/gtk/dot-config/gtk-3.0/gtk.css
+dotfiles/gtk/dot-config/gtk-3.0/settings.ini
+dotfiles/gtk/dot-config/gtk-4.0/gtk.css
+dotfiles/gtk/dot-config/gtk-4.0/settings.ini
 dotfiles/rofi/dot-config/rofi/scale-menu.rasi
 dotfiles/rofi/dot-config/rofi/theme.rasi
 dotfiles/zen-browser/chrome/userChrome.css

@@ -54,7 +54,7 @@ The desktop is neutral, dark and flat. One accent, taken from the wallpaper, is 
 
 ## Wallpaper Accent
 
-wpaperd runs `~/.config/hypr/wallpaper-accent.py <display> <image>` on every wallpaper change. The script derives one accent from the image, writes `color.accent`, `accent_hover` and `accent_active` to `~/.local/state/enchiridion/tokens.toml`, runs `theme/render.py`, and pushes the result to Hyprland, kitty and Wayle. `wallpaper-accent.py --reset` returns to the base accent.
+wpaperd runs `~/.config/hypr/wallpaper-accent.py <display> <image>` on every wallpaper change. The script derives one accent from the image, writes `color.accent`, `accent_hover` and `accent_active` to `~/.local/state/enchiridion/tokens.toml`, runs `theme/render.py`, and pushes the result to Hyprland, kitty, Wayle and running GTK3 apps. `wallpaper-accent.py --reset` returns to the base accent.
 
 - **Hue** is the image's most prevalent colour family: a chroma-weighted histogram of OKLCH hue in 10° bins, ignoring near-grey pixels. The pixels within 20° of the winning bin give the exact hue and the chroma.
 - **Lightness** starts at Arch Blue's and is raised until the accent has 4.5:1 contrast on `color.bg`, so every accent is readable as text and `color.on_accent` is readable on it.
@@ -100,12 +100,12 @@ Not token-driven yet (set by hand):
 
 | Value | Setting |
 |---|---|
-| Font (GTK apps) | `Inter 11` |
 | Cursor size | `32` |
 | Icon theme | `Papirus-Dark` |
 
 ## System Behavior
 
-- **Dark mode** reaches every app three ways: the `GTK_THEME=Adwaita:dark` env var, the `prefer-dark` gsettings key, and the GTK3/GTK4 `settings.ini`.
+- **Dark mode** reaches GTK apps through the `prefer-dark` gsettings key and the GTK3/GTK4 `settings.ini`. `GTK_THEME` stays unset: it overrides both and breaks libadwaita apps.
+- **GTK apps use the tokens.** The theme is `adw-gtk3-dark`, and the generated `gtk-3.0/gtk.css` and `gtk-4.0/gtk.css` set libadwaita's named colours from the surface ramp and the accent. A running GTK3 app follows a wallpaper accent change at once; a GTK4 app picks it up when it next starts. Qt apps follow the GTK theme (`QT_QPA_PLATFORMTHEME=gtk3`) and do not take the accent.
 - **Boot is quiet** (`quiet loglevel=3 systemd.show_status=auto`). Errors and LUKS prompts still show; normal startup prints nothing.
 - **TPM2 auto-unlocks** the LUKS root when the machine has a TPM, so the user types a password once, at login. The passphrase stays as a fallback.

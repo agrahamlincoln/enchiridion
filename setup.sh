@@ -570,11 +570,13 @@ if [[ "$OS" == "Linux" ]]; then
     # Set dark mode preference for GTK apps via gsettings
     if command -v gsettings &>/dev/null; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-        gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita'
+        gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
         gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
         gsettings set org.gnome.desktop.interface cursor-theme 'Phinger Cursors (light)'
         gsettings set org.gnome.desktop.interface cursor-size 32
-        gsettings set org.gnome.desktop.interface font-name 'Adwaita Sans 11'
+        # The UI font comes from the design tokens, through the rendered settings.ini.
+        gsettings set org.gnome.desktop.interface font-name \
+            "$(sed -n 's/^gtk-font-name=//p' "$REPO_DIR/dotfiles/gtk/dot-config/gtk-3.0/settings.ini")"
         gsettings set org.gnome.desktop.interface font-antialiasing 'rgba'
         gsettings set org.gnome.desktop.interface font-hinting 'slight'
         echo "- Dark theme and font settings applied via gsettings."

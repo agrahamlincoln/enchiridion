@@ -47,6 +47,7 @@ FAMILY = 20  # degrees on each side of the winning bin's centre that form its fa
 MIN_CHROMA = 0.04  # pixels greyer than this say nothing about hue
 MIN_COLOURFUL = 0.05  # share of pixels that must pass MIN_CHROMA
 CHROMA_FLOOR = 0.6  # the accent keeps at least this share of the base accent's chroma
+GTK_THEME = "adw-gtk3-dark"
 HOVER_LIGHTER = 0.09  # OKLCH lightness added for the hover state
 MIN_CONTRAST = 4.5  # WCAG AA for text, against the background colour
 
@@ -254,6 +255,11 @@ def apply():
     )
     quiet("pkill", "-USR1", "-x", "kitty")
     quiet("bash", str(Path.home() / ".config/wayle/generate-config.sh"))
+    # Running GTK3 apps reload gtk.css only when the theme name changes. GTK4
+    # apps read it at startup.
+    theme = ["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme"]
+    quiet(*theme, "")
+    quiet(*theme, GTK_THEME)
 
 
 def main():

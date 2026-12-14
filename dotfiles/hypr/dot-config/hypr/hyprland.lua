@@ -58,8 +58,9 @@ end)
 hl.env("XCURSOR_SIZE", "32")
 hl.env("HYPRCURSOR_SIZE", "32")
 
--- Dark theme for GTK/QT apps.
-hl.env("GTK_THEME", "Adwaita:dark")
+-- GTK apps take their theme (adw-gtk3-dark) and colours from settings.ini and
+-- the generated gtk.css. GTK_THEME must stay unset: it overrides both and
+-- breaks libadwaita apps. Qt apps follow the GTK theme.
 hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 
 -----------------------
