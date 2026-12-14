@@ -34,7 +34,7 @@ window {
 
 #entry:selected {
   background-color: @{color.accent};
-  color: @{color.fg_strong};
+  color: @{color.on_accent};
 }
 
 #text {
@@ -42,5 +42,5 @@ window {
 }
 
 #text:selected {
-  color: @{color.fg_strong};
+  color: @{color.on_accent};
 }

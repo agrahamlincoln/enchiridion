@@ -486,6 +486,10 @@ fi
 
 echo -e "\n--- Dotfiles ---"
 
+# Render the design tokens into the configs before they are linked. The
+# rendered files are gitignored: a fresh checkout has none of them.
+python3 "$REPO_DIR/theme/render.py"
+
 pushd "$DOTFILES_DIR" > /dev/null
 if [[ "$OS" == "Darwin" ]]; then
     for target in kitty yabai skhd borders sketchybar git zed vim; do

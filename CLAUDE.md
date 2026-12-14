@@ -71,16 +71,18 @@ Most changes touch multiple files. Before considering a change complete, check e
 
 `theme/tokens.toml` is the single source of colors, fonts, radii, border widths, opacity and per-host gaps. `theme/render.py` renders it into each tool's config:
 
-- Files under `theme/templates/` mirror the repo tree and render to the same path. Those rendered files are committed and carry a "Generated from" header: **edit the template, never the rendered file.**
+- Files under `theme/templates/` mirror the repo tree and render to the same path. The rendered files are gitignored machine state and carry a "Generated from" header: **edit the template, never the rendered file.**
 - Hyprland reads `tokens.lua` (see `appearance.lua`) and `lock.py` reads `tokens.json`; both are generated in full.
-- After changing a token or template, run `theme/render.py` and commit the result. `theme/render.py --check` fails when a rendered file is stale.
+- After changing a token or template, run `theme/render.py`. `setup.sh` runs it before stowing, so a fresh checkout has no rendered configs until one of the two runs.
+- `~/.local/state/enchiridion/tokens.toml` overrides tokens on one machine. `wallpaper-accent.py` (wpaperd's `exec` hook) writes the accent there from the current wallpaper and re-renders; see `docs/design-system.md`.
 - A config that needs a shared value gets a template; do not hard-code a hex color, radius or font in a new file.
 
 ### Design System
 
 Semantic roles, attention-hierarchy rationale, and the token reference live in `docs/design-system.md`. Read that doc before any color or visual change. The always-on invariants:
 
-- **Arch Blue `#1793d1` is the only interactive accent.** Use token values only — never one-off hex.
+- **`color.accent` is the only interactive accent.** It is derived from the wallpaper at runtime; Arch Blue `#1793d1` is the base it starts from. Use token values only — never one-off hex or a literal accent.
+- **Text on the accent is `color.on_accent` (dark).** White on the accent fails WCAG AA.
 - **Normal/good states are invisible** (default text color); color appears only when attention is needed.
 - **Warnings use amber `#d97706`, not yellow** — yellow outshines red (critical), breaking the urgency hierarchy.
 

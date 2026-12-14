@@ -18,6 +18,9 @@ sorting = "random"
 # pack has no more images than the queue, wpaperd 1.3.0 replays its history in
 # a fixed order instead of shuffling, and can spin forever if those files vanish.
 queue-size = 5
+# Runs on every wallpaper change with the display and the image path; it takes
+# the desktop's accent colour from the image.
+exec = "~/.config/hypr/wallpaper-accent.py"
 
 # Display fit. wpaperd has no crop-to-fill ("cover") mode. For a 16:9 wallpaper on
 # a 16:9 screen `fit` is pixel-perfect full-screen; dark bars only appear for

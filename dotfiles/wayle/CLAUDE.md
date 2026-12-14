@@ -4,9 +4,9 @@ Linux-only desktop shell replacing both Waybar (statusbar) and mako (notificatio
 
 ## Host-Type Config Generation
 
-`config.base.toml` is rendered by `theme/render.py` from `theme/templates/dotfiles/wayle/dot-config/wayle/config.base.toml`, which is the source of truth: edit the template, then run the renderer. `config.toml` is generated from `config.base.toml` at launch by `wayle.sh` and is neither stowed nor committed.
+`config.base.toml` is rendered by `theme/render.py` from `theme/templates/dotfiles/wayle/dot-config/wayle/config.base.toml`, which is the source of truth: edit the template, then run the renderer. `config.toml` is generated from `config.base.toml` by `generate-config.sh` (run by `wayle.sh` at launch and by `wallpaper-accent.py` on an accent change) and is neither stowed nor committed.
 
-`wayle.sh` reads `~/.config/hypr/host-type` (same file as Hyprland) and generates `config.toml` from `config.base.toml` with host-specific overrides:
+`generate-config.sh` reads `~/.config/hypr/host-type` (same file as Hyprland) and generates `config.toml` from `config.base.toml` with host-specific overrides:
 
 | Setting | Laptop (base) | Desktop override |
 |---|---|---|
@@ -14,7 +14,7 @@ Linux-only desktop shell replacing both Waybar (statusbar) and mako (notificatio
 | Battery module | enabled | removed |
 | Backlight module | enabled | removed |
 
-The base config represents laptop defaults. Desktop overrides are applied via `sed` in `wayle.sh`. Edit the `config.base.toml` template for shared changes, edit the sed commands in `wayle.sh` to change what differs per host type.
+The base config represents laptop defaults. Desktop overrides are applied via `sed` in `generate-config.sh`. Edit the `config.base.toml` template for shared changes, edit the sed commands in `generate-config.sh` to change what differs per host type.
 
 **Important:** `config.toml` is regenerated on every launch. Never edit it directly — changes will be lost.
 

@@ -23,6 +23,9 @@ fg_strong = "#ffffff"
 accent = "#1793d1"
 accent_hover = "#60a5fa"
 accent_active = "#3b82f6"
+# Text drawn on an accent background. Dark, because white on the accent is
+# about 3.4:1 and fails WCAG AA; this is at least 4.5:1 on every accent.
+on_accent = "#0a0a0a"
 
 # State. Colour appears only when something needs attention.
 critical = "#f43f5e"

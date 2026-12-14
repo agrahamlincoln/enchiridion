@@ -29,16 +29,27 @@ The terminal palette above is the `[ansi]` table. The `[color]` table holds the 
 | `color.border` | `#525252` | Quiet borders |
 | `color.fg` | `#d6d3d1` | Text |
 | `color.fg_muted` | `#a8a29e` | Secondary text |
-| `color.fg_strong` | `#ffffff` | Text on the accent, lock screen text |
-| `color.accent` | `#1793d1` | Arch Blue: active, selected, focus |
+| `color.fg_strong` | `#ffffff` | Lock screen text, power menu labels |
+| `color.accent` | `#1793d1` | Active, selected, focus. Replaced at runtime by the wallpaper accent (below) |
+| `color.on_accent` | `#0a0a0a` | Text on an accent background |
 | `color.critical` / `warning` / `success` / `info` | `#f43f5e` / `#d97706` / `#22c55e` / `#3b82f6` | State colors |
 | `color.lock_indicator` | `#fcd34d` | Caps lock and num lock on the lock screen |
+
+## Wallpaper Accent
+
+wpaperd runs `~/.config/hypr/wallpaper-accent.py <display> <image>` on every wallpaper change. The script derives one accent from the image, writes `color.accent`, `accent_hover` and `accent_active` to `~/.local/state/enchiridion/tokens.toml`, runs `theme/render.py`, and pushes the result to Hyprland, kitty and Wayle. `wallpaper-accent.py --reset` returns to the base accent.
+
+- **Hue** is the image's most prevalent colour family: a chroma-weighted histogram of OKLCH hue in 10° bins, ignoring near-grey pixels. The pixels within 20° of the winning bin give the exact hue and the chroma.
+- **Lightness** starts at Arch Blue's and is raised until the accent has 4.5:1 contrast on `color.bg`, so every accent is readable as text and `color.on_accent` is readable on it.
+- **An image with under 5% colourful pixels gets a neutral grey accent**, not a default hue.
+- No hue is reserved. A red or amber wallpaper gives a red or amber accent; state colours stay distinguishable by context, not by hue.
+- Results are cached per image in `~/.local/state/enchiridion/wallpaper-accents.json`. Analysis costs about 50 ms per new image.
 
 ## Semantic Color Roles
 
 | Color | Role |
 |---|---|
-| Arch Blue `#1793d1` | Active/selected states, interactive borders, focus rings |
+| Accent (base Arch Blue `#1793d1`) | Active/selected states, interactive borders, focus rings |
 | Red `#f43f5e` | Errors, critical alerts, muted/disconnected |
 | Green `#22c55e` | Transient success confirmations (auth passed, connected). Never for "normal/good" steady states — normal should be invisible (default text color) |
 | Amber `#d97706` | Warnings in persistent UI (battery mid, high resource use). Lower luminance than yellow to avoid outshining red alerts |

@@ -2,7 +2,6 @@
 """Render the design tokens into every config that uses them.
 
   theme/render.py           Write all generated files.
-  theme/render.py --check   Exit 1 if any generated file is out of date.
 
 theme/tokens.toml is the single source of colours, radii, fonts and the other
 shared visual values. Each file under theme/templates/ is rendered to the same
@@ -20,11 +19,15 @@ A filter argument is a number or another token path (rgba:opacity.overlay).
 Programs that can load data get the whole token table instead of a template:
 tokens.lua for Hyprland and tokens.json for lock.py.
 
-The rendered files are committed, because stow links them straight into
-~/.config. Edit the template or tokens.toml, never the rendered file.
+Values in $XDG_STATE_HOME/enchiridion/tokens.toml override tokens.toml. That is
+where wallpaper-accent.py puts the accent it derives from the wallpaper, so the
+rendered files are machine state: they are gitignored, and setup.sh and every
+wallpaper change write them. Edit the template or tokens.toml, never the
+rendered file.
 """
 
 import json
+import os
 import re
 import sys
 import tomllib
@@ -33,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "theme" / "templates"
 HYPR = "dotfiles/hypr/dot-config/hypr"
+STATE_HOME = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state")
+OVERRIDES = STATE_HOME / "enchiridion" / "tokens.toml"
 PLACEHOLDER = re.compile(r"@\{([^{}]+)\}")
 HEX_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
 
@@ -127,28 +132,41 @@ def outputs(tokens):
     return files
 
 
-def main():
-    check = sys.argv[1:] == ["--check"]
-    if sys.argv[1:] and not check:
-        sys.exit(__doc__)
+def merge(base, override):
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            merge(base[key], value)
+        else:
+            base[key] = value
 
+
+def load_tokens(overrides=True):
     with open(ROOT / "theme" / "tokens.toml", "rb") as handle:
         tokens = tomllib.load(handle)
+    if overrides and OVERRIDES.exists():
+        with open(OVERRIDES, "rb") as handle:
+            merge(tokens, tomllib.load(handle))
+    return tokens
 
-    stale = []
-    for relative, content in outputs(tokens).items():
+
+def render():
+    """Write every generated file whose content changed; return their paths."""
+    written = []
+    for relative, content in outputs(load_tokens()).items():
         target = ROOT / relative
         if target.exists() and target.read_text() == content:
             continue
-        stale.append(relative)
-        if not check:
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(content)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
+        written.append(relative)
+    return written
 
-    for relative in stale:
-        print(f"{'stale' if check else 'wrote'}: {relative}")
-    if check and stale:
-        sys.exit("Generated files are out of date. Run theme/render.py.")
+
+def main():
+    if sys.argv[1:]:
+        sys.exit(__doc__)
+    for relative in render():
+        print(f"wrote: {relative}")
 
 
 if __name__ == "__main__":

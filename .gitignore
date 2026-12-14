@@ -8,6 +8,20 @@
 dotfiles/hypr/dot-config/hypr/host-type
 dotfiles/hypr/dot-config/hypr/kb-layout
 
+# Rendered from theme/tokens.toml by theme/render.py (setup.sh and every
+# wallpaper change write them)
+dotfiles/hypr/dot-config/hypr/hyprlock.conf
+dotfiles/hypr/dot-config/hypr/tokens.json
+dotfiles/hypr/dot-config/hypr/tokens.lua
+dotfiles/kitty/dot-config/kitty/theme.conf
+dotfiles/wayle/dot-config/wayle/config.base.toml
+dotfiles/wlogout/dot-config/wlogout/style.css
+dotfiles/wofi/dot-config/wofi/scale-menu.css
+dotfiles/wofi/dot-config/wofi/style.css
+dotfiles/zen-browser/chrome/userChrome.css
+dotfiles/zen-browser/chrome/userContent.css
+dotfiles/zen-browser/user.js
+
 # Auto-generated Wayle files (regenerated at launch / version bump)
 dotfiles/wayle/dot-config/wayle/config.toml
 dotfiles/wayle/dot-config/wayle/schema.json
