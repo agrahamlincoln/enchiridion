@@ -107,6 +107,10 @@ glow = 0.4
 fast = "0.12s"
 duration = "0.2s"
 easing = "cubic-bezier(0.2, 0, 0, 1)"
+# Hyprland window and layer animations, in tenths of a second. move eases out
+# hard, so most of the travel is over in the first 0.15s.
+hypr_move = 3.0
+hypr_fade = 1.5
 
 # Density and effects that differ by host type (~/.config/hypr/host-type).
 [host.desktop]

@@ -92,6 +92,7 @@ Defined in `theme/tokens.toml` and used through templates.
 | `border.hairline` / `width` / `emphasis` | `1` / `2` / `3` | Surface edges / focused window and focused control / lock screen password field |
 | `opacity.overlay` / `bar` | `0.8` / `0.92` | Power menu and lock hint / Wayle bar (keeps bar text at 4.5:1 over a white wallpaper) |
 | `motion.fast` / `duration`, `motion.easing` | `0.12s` / `0.2s`, `cubic-bezier(0.2, 0, 0, 1)` | CSS transitions |
+| `motion.hypr_move` / `hypr_fade` | `3.0` / `1.5` | Hyprland animations, in tenths of a second: things that travel or appear / things that leave or cross-fade |
 | `font.ui` / `mono` / `icons` | `Inter` / `Fira Code` / `FiraCode Nerd Font` | UI text / terminal / icon fallback |
 | `font.weight_regular` / `weight_strong` | `400` / `600` | The two weights (`style_regular` / `style_strong` name them for fontconfig) |
 | `host.desktop`, `host.laptop` | see file | Window gaps, rounding, shadow, blur and glow per host type |
