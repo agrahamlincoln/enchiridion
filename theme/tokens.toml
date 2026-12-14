@@ -96,7 +96,9 @@ emphasis = 3
 
 [opacity]
 overlay = 0.8
-bar = 0.85
+# The bar stays readable over a pure white wallpaper: at 0.92 every text and
+# state colour on it keeps at least 4.5:1.
+bar = 0.92
 shadow = 0.7333
 glow = 0.4
 

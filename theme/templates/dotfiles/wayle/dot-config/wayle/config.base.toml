@@ -122,6 +122,7 @@ container-bg-color = "transparent"
 format = "%H:%M"
 icon-show = false
 label-show = true
+label-color = "fg-default"
 icon-bg-color = "transparent"
 button-bg-color = "transparent"
 

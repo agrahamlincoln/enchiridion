@@ -79,7 +79,7 @@ Saturated color on dark backgrounds triggers involuntary pre-attentive orienting
 
 - **Normal/good states should be invisible.** Don't color the battery green when it's fine. Use the default text color. Color only appears when attention is needed.
 - **Warning (amber) must not outshine critical (red).** Yellow #fcd34d has 3x the perceived luminance of red #f43f5e (Helmholtz-Kohlrausch effect). Use the lower-luminance amber #d97706 for warnings so red remains the most urgent signal.
-- **Notification borders reflect urgency.** Low and Normal → `color.stroke_strong` (quiet), Critical → #f43f5e (demands attention). Don't use the accent color for routine notifications.
+- **Notification borders reflect urgency.** Low and Normal → `color.stroke_strong` (quiet), Critical → #f43f5e (demands attention). Don't use the accent color for routine notifications; `styles/index.scss` overrides Wayle's accent bar and icon on them.
 
 ## Visual Design Tokens
 
@@ -90,7 +90,7 @@ Defined in `theme/tokens.toml` and used through templates.
 | `radius.sm` / `md` / `lg` / `xl` | `4` / `8` / `12` / `16` | Rows and inputs inside a panel / small menus, laptop windows / panels, desktop windows / lock screen field |
 | `space.xs` / `sm` / `md` / `lg` / `xl` | `4` / `8` / `12` / `16` / `24` | Padding, margins and gaps |
 | `border.hairline` / `width` / `emphasis` | `1` / `2` / `3` | Surface edges / focused window and focused control / lock screen password field |
-| `opacity.overlay` / `bar` | `0.8` / `0.85` | Power menu and lock hint / Wayle bar |
+| `opacity.overlay` / `bar` | `0.8` / `0.92` | Power menu and lock hint / Wayle bar (keeps bar text at 4.5:1 over a white wallpaper) |
 | `motion.fast` / `duration`, `motion.easing` | `0.12s` / `0.2s`, `cubic-bezier(0.2, 0, 0, 1)` | CSS transitions |
 | `font.ui` / `mono` / `icons` | `Inter` / `Fira Code` / `FiraCode Nerd Font` | UI text / terminal / icon fallback |
 | `font.weight_regular` / `weight_strong` | `400` / `600` | The two weights (`style_regular` / `style_strong` name them for fontconfig) |

@@ -15,6 +15,7 @@ dotfiles/hypr/dot-config/hypr/tokens.json
 dotfiles/hypr/dot-config/hypr/tokens.lua
 dotfiles/kitty/dot-config/kitty/theme.conf
 dotfiles/wayle/dot-config/wayle/config.base.toml
+dotfiles/wayle/dot-config/wayle/styles/index.scss
 dotfiles/wlogout/dot-config/wlogout/style.css
 dotfiles/gtk/dot-config/gtk-3.0/gtk.css
 dotfiles/gtk/dot-config/gtk-3.0/settings.ini

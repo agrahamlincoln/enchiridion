@@ -1,0 +1,31 @@
+// Generated from theme/templates/dotfiles/wayle/dot-config/wayle/styles/index.scss. Edit that file, then run theme/render.py.
+// Custom Wayle styles. Anything here overrides the built-in styling.
+// Use @import "name" to bring in _name.scss from this folder.
+
+// Wayle draws the active workspace's number and icons in a mid grey that is
+// about 3.6:1 on the accent. Use the on-accent colour so they reach AA.
+.workspace.active.indicator-background {
+  .workspace-label,
+  .workspace-icon,
+  .workspace-custom-icon,
+  .workspace-divider {
+    color: @{color.on_accent};
+  }
+}
+
+// Routine notifications stay neutral. Wayle marks them with the accent, but
+// the accent means selection and focus; on a notification, colour means
+// urgency. Critical ones keep their red bar and icon.
+.notification-popup-card.urgency-bar:not(.critical) {
+  --_urgency-shadow: inset 0 calc(2px * var(--global-scale)) 0 0 @{color.stroke_strong};
+}
+
+.notification-popup-icon,
+.notification-dropdown-item-icon {
+  background: var(--bg-overlay);
+}
+
+image.notification-popup-icon-img,
+image.notification-dropdown-item-icon-img {
+  color: var(--fg-default);
+}
