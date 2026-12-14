@@ -1,0 +1,11 @@
+# greetd configuration for the Enchiridion login screen. install.sh copies this
+# to /etc/greetd/config.toml.
+
+[terminal]
+vt = 1
+
+# The greeter is ReGreet inside a minimal Hyprland, run as the greeter user.
+[default_session]
+# Output is discarded so Hyprland's startup log does not flash on the console.
+command = "sh -c 'exec start-hyprland -- -c /etc/greetd/hyprland.lua >/dev/null 2>&1'"
+user = "greeter"

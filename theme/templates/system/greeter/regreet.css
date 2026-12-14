@@ -1,0 +1,148 @@
+/* Generated from theme/templates/system/greeter/regreet.css. Edit that file, then run theme/render.py. */
+/* Login screen (ReGreet). It mirrors the lock screen: the wallpaper, a large
+   clock, and one quiet panel. The greeter runs as its own user and reads no
+   user gtk.css, so the palette is repeated here. */
+
+@define-color accent_color @{color.accent};
+@define-color accent_bg_color @{color.accent};
+@define-color accent_fg_color @{color.on_accent};
+
+@define-color window_bg_color @{color.bg};
+@define-color window_fg_color @{color.fg};
+@define-color view_bg_color @{color.bg};
+@define-color view_fg_color @{color.fg};
+
+@define-color headerbar_bg_color @{color.bg};
+@define-color headerbar_fg_color @{color.fg};
+@define-color headerbar_backdrop_color @{color.bg};
+@define-color headerbar_border_color @{color.stroke};
+@define-color headerbar_shade_color @{color.scrim | rgba:0.36};
+
+@define-color sidebar_bg_color @{color.surface_1};
+@define-color sidebar_fg_color @{color.fg};
+@define-color sidebar_backdrop_color @{color.surface_1};
+@define-color sidebar_shade_color @{color.scrim | rgba:0.25};
+@define-color secondary_sidebar_bg_color @{color.surface_1};
+@define-color secondary_sidebar_fg_color @{color.fg};
+@define-color secondary_sidebar_backdrop_color @{color.surface_1};
+
+@define-color card_bg_color @{color.surface_2};
+@define-color card_fg_color @{color.fg};
+@define-color thumbnail_bg_color @{color.surface_2};
+@define-color thumbnail_fg_color @{color.fg};
+
+@define-color dialog_bg_color @{color.surface_1};
+@define-color dialog_fg_color @{color.fg};
+@define-color popover_bg_color @{color.surface_1};
+@define-color popover_fg_color @{color.fg};
+
+@define-color destructive_color @{color.critical};
+@define-color destructive_bg_color @{color.critical};
+@define-color destructive_fg_color @{color.on_accent};
+@define-color success_color @{color.success};
+@define-color warning_color @{color.warning};
+@define-color error_color @{color.critical};
+
+/* GTK4 resolves the accent through CSS variables before it reads the named
+   colours above, so set those too. */
+:root {
+  --accent-bg-color: @{color.accent};
+  --accent-fg-color: @{color.on_accent};
+  --accent-color: @{color.accent};
+}
+
+/* ReGreet wraps the clock and the login form in the same kind of frame. The
+   frames are made invisible; the clock is the label directly inside one and
+   the panel is the grid inside the other. */
+frame.background {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+frame.background > label {
+  color: @{color.fg_strong};
+  font-size: 96px;
+  font-weight: @{font.weight_strong};
+  margin-top: 96px;
+  text-shadow: 0 2px 12px @{color.scrim | rgba:0.5};
+}
+
+frame.background > grid {
+  background-color: @{color.surface_1 | rgba:0.92};
+  border: @{border.hairline}px solid @{color.stroke};
+  border-radius: @{radius.lg}px;
+  padding: @{space.xl}px;
+}
+
+grid label {
+  color: @{color.fg};
+}
+
+entry,
+passwordentry,
+combobox button,
+dropdown button {
+  min-height: 36px;
+  background-color: @{color.surface_2};
+  color: @{color.fg};
+  border: @{border.hairline}px solid @{color.stroke};
+  border-radius: @{radius.sm}px;
+  box-shadow: none;
+  outline: none;
+}
+
+entry:focus-within,
+passwordentry:focus-within {
+  border-color: @{color.accent};
+}
+
+button {
+  min-height: 36px;
+  padding: 0 @{space.lg}px;
+  background-color: @{color.surface_2};
+  color: @{color.fg};
+  border: @{border.hairline}px solid @{color.stroke};
+  border-radius: @{radius.sm}px;
+  box-shadow: none;
+  font-weight: @{font.weight_regular};
+  transition: background-color @{motion.fast} @{motion.easing};
+}
+
+button:hover {
+  background-color: @{color.surface_3};
+}
+
+button.suggested-action {
+  background-color: @{color.accent};
+  color: @{color.on_accent};
+  border-color: @{color.accent};
+  font-weight: @{font.weight_strong};
+}
+
+button.suggested-action:hover {
+  background-color: @{color.accent_hover};
+}
+
+/* Reboot and Power Off are ordinary actions here, not warnings. */
+button.destructive-action {
+  background-color: @{color.surface_1 | rgba:0.92};
+  color: @{color.fg};
+  border-color: @{color.stroke};
+}
+
+button.destructive-action:hover {
+  background-color: @{color.surface_3};
+}
+
+/* Messages under the panel: neutral unless they report a failure. */
+infobar > revealer > box {
+  background-color: @{color.surface_1 | rgba:0.92};
+  color: @{color.fg};
+  border: @{border.hairline}px solid @{color.stroke};
+  border-radius: @{radius.sm}px;
+}
+
+infobar.error > revealer > box {
+  color: @{color.critical};
+}

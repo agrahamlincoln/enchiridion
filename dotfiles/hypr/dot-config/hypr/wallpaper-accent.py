@@ -27,6 +27,7 @@ Launcher, power menu and lock screen read their files each time they open.
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -38,6 +39,9 @@ ROOT = Path(__file__).resolve().parents[4]
 RENDER = ROOT / "theme" / "render.py"
 STATE_HOME = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state")
 OVERRIDES = STATE_HOME / "enchiridion" / "tokens.toml"
+
+# system/greeter/install.sh creates this for the login screen, owned by the user.
+GREETER = Path("/var/lib/enchiridion-greeter")
 
 CACHE = STATE_HOME / "enchiridion" / "wallpaper-accents.json"
 
@@ -238,9 +242,20 @@ def quiet(*command):
     subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
 
 
+def sync_greeter(source, name):
+    """Copy a file to the login screen's directory, if this machine has one."""
+    if not (GREETER.is_dir() and os.access(GREETER, os.W_OK) and Path(source).is_file()):
+        return
+    partial = GREETER / f".{name}.part"
+    shutil.copyfile(source, partial)
+    partial.chmod(0o644)
+    partial.replace(GREETER / name)
+
+
 def apply():
     """Render the configs and update the programs that are already running."""
     subprocess.run([sys.executable, str(RENDER)], stdout=subprocess.DEVNULL, check=True)
+    sync_greeter(ROOT / "system" / "greeter" / "regreet.css", "regreet.css")
     tokens = json.loads((Path(__file__).resolve().parent / "tokens.json").read_text())
     accent = tokens["color"]["accent"][1:]
     glow = f"{accent}{round(tokens['opacity']['glow'] * 255):02x}"
@@ -273,6 +288,7 @@ def main():
         display, image = arguments
         if display != primary_display():
             return
+        sync_greeter(image, "wallpaper")
         if write_overrides(cached_accent(image), image):
             apply()
     else:

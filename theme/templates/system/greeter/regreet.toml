@@ -1,0 +1,30 @@
+# Generated from theme/templates/system/greeter/regreet.toml. Edit that file, then run theme/render.py.
+# Login screen (ReGreet) settings. install.sh copies this to /etc/greetd.
+
+# Go straight to the password for the last user and session.
+skip_selection = true
+
+[background]
+# wallpaper-accent.py keeps a copy of the current wallpaper here.
+path = "/var/lib/enchiridion-greeter/wallpaper"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "Phinger Cursors (light)"
+cursor_blink = true
+font_name = "@{font.ui} @{font.size_ui | pt}"
+icon_theme_name = "Papirus-Dark"
+theme_name = "adw-gtk3-dark"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = ""
+
+[widget.clock]
+format = "%-H:%M"
+resolution = "500ms"
+label_width = 150
