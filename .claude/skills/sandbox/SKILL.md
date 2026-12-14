@@ -53,7 +53,7 @@ sandbox/sandbox.sh down
 
 | Need | Command |
 |---|---|
-| Open an app | `sandbox.sh exec kitty`, `sandbox.sh exec 'wofi --show drun'` |
+| Open an app | `sandbox.sh exec kitty`, `sandbox.sh exec 'rofi -show drun'` |
 | Run a command and wait for it | `sandbox.sh run notify-send "Title" "Body"` |
 | Reload Hyprland | `sandbox.sh hypr reload` |
 | Any hyprctl call | `sandbox.sh hypr clients`, `sandbox.sh hypr layers` |

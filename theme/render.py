@@ -13,7 +13,8 @@ path under the repo root, with every @{...} placeholder replaced:
   @{color.accent | rgba:0.8}      rgba(23, 147, 209, 0.8)
   @{color.accent | hexa:0.4}      1793d166
   @{opacity.bar | percent}        85
-  @{radius.lg}                    10
+  @{font.size_ui | pt}            10.5 (pixels to points, for Pango font strings)
+  @{radius.lg}                    12
 
 A filter argument is a number or another token path (rgba:opacity.overlay).
 Programs that can load data get the whole token table instead of a template:
@@ -78,6 +79,8 @@ def substitute(tokens, expression):
     name, _, argument = (part.strip() for part in filter_spec.partition(":"))
     if name == "percent":
         return f"{round(float(value) * 100)}"
+    if name == "pt":
+        return f"{float(value) * 0.75:g}"
     red, green, blue = channels(value)
     if name == "hex":
         return value[1:]

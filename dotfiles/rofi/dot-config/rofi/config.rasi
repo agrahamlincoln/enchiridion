@@ -1,0 +1,14 @@
+/* Launcher behaviour. Colours, sizes and layout are in theme.rasi, which
+   theme/render.py generates from the design tokens. */
+configuration {
+    modi: "drun,run";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    drun-display-format: "{name}";
+    click-to-exit: true;
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+@theme "~/.config/rofi/theme.rasi"

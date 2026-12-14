@@ -500,7 +500,7 @@ else
     # ~/.config/systemd into the hypr package, and every unit installed or
     # enabled later is written into this repo.
     mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
-    for target in kitty hypr wayle wlogout zed vim wofi gtk wpaperd thumbnailers; do
+    for target in kitty hypr wayle wlogout zed vim rofi gtk wpaperd thumbnailers; do
         stow_target "$target"
     done
 fi

@@ -1,0 +1,28 @@
+/* Generated from theme/templates/dotfiles/rofi/dot-config/rofi/scale-menu.rasi. Edit that file, then run theme/render.py. */
+/* Compact dropdown for the display scale picker (hypr-scale.sh): the launcher
+   theme without a search field, anchored under the bar's right end. */
+
+@import "~/.config/rofi/theme.rasi"
+
+* {
+    font: "@{font.ui} @{font.size_small | pt}";
+}
+
+window {
+    location: north east;
+    anchor: north east;
+    x-offset: -@{space.xs}px;
+    y-offset: @{space.xs}px;
+    width: 260px;
+    border-radius: @{radius.md}px;
+    padding: @{space.xs}px;
+}
+
+mainbox {
+    children: [ listview ];
+}
+
+element {
+    padding: @{space.xs}px @{space.md}px;
+    children: [ element-text ];
+}

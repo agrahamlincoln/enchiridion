@@ -2,7 +2,7 @@ Packages to install:
 
 hyprland
 hyprlock
-wofi
+rofi
 kitty
 thunar
 waybar

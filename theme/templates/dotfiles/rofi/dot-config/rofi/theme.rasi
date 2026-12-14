@@ -1,0 +1,72 @@
+/* Generated from theme/templates/dotfiles/rofi/dot-config/rofi/theme.rasi. Edit that file, then run theme/render.py. */
+/* Launcher: a surface_1 panel, a surface_2 input, accent on the selected row. */
+
+* {
+    background-color: transparent;
+    text-color: @{color.fg};
+    font: "@{font.ui} @{font.size_ui | pt}";
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+    border: 0;
+}
+
+window {
+    width: 560px;
+    background-color: @{color.surface_1};
+    border: @{border.hairline}px;
+    border-color: @{color.stroke};
+    border-radius: @{radius.lg}px;
+    padding: @{space.sm}px;
+}
+
+mainbox {
+    spacing: @{space.sm}px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @{color.surface_2};
+    border: @{border.hairline}px;
+    border-color: @{color.stroke};
+    border-radius: @{radius.sm}px;
+    padding: @{space.sm}px @{space.md}px;
+    children: [ entry ];
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @{color.fg_muted};
+    cursor: text;
+}
+
+listview {
+    lines: 9;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    padding: @{space.sm}px @{space.md}px;
+    spacing: @{space.md}px;
+    border-radius: @{radius.sm}px;
+    cursor: pointer;
+}
+
+element selected {
+    background-color: @{color.accent};
+    text-color: @{color.on_accent};
+}
+
+element-icon {
+    size: @{space.xl}px;
+    cursor: inherit;
+}
+
+element-text {
+    text-color: inherit;
+    highlight: underline;
+    vertical-align: 0.5;
+    cursor: inherit;
+}

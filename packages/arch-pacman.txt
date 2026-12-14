@@ -30,7 +30,7 @@ wpaperd
 python-pillow
 
 # Desktop utilities
-wofi
+rofi
 thunar
 tumbler
 # STL/3MF/STEP thumbnails via tumbler (stl-thumb renders blank on Mesa/Wayland)

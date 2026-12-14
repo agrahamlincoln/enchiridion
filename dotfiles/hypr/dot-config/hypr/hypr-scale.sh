@@ -229,27 +229,29 @@ case "$cmd" in
         current=$(echo "$mon" | jq '.scale')
         native_dpi=$(awk "BEGIN { printf \"%.1f\", $width / ($phys_mm / 25.4) }")
 
-        # Build wofi menu entries, marking the current scale
+        # Build menu entries, marking the current scale
         menu_items=""
+        current_row=0
+        row=0
         while read -r scale ew eh; do
             eff_dpi=$(awk "BEGIN { printf \"%.0f\", $native_dpi / $scale }")
             marker="  "
             if awk "BEGIN { exit !(($scale - $current) < 0.01 && ($current - $scale) < 0.01) }"; then
                 marker="● "
+                current_row=$row
             fi
+            row=$((row + 1))
             menu_items+="${marker}${scale}x  ${eff_dpi} DPI  ${ew}×${eh}"$'\n'
         done < <(get_valid_scales "$width" "$height")
 
         entry_count=$(echo -n "$menu_items" | wc -l)
 
-        # Show wofi dropdown: top-right, no search bar, closes on focus loss
-        choice=$(echo -n "$menu_items" | wofi --dmenu \
-            --hide-search \
-            --cache-file /dev/null \
-            --location 3 \
-            --width 260 \
-            --define=lines="$entry_count" \
-            --style "$HOME/.config/wofi/scale-menu.css" \
+        # Show a rofi dropdown: top-right, no search bar, closes on a click outside
+        choice=$(echo -n "$menu_items" | rofi -dmenu \
+            -no-custom \
+            -l "$entry_count" \
+            -selected-row "$current_row" \
+            -theme "$HOME/.config/rofi/scale-menu.rasi" \
             2>/dev/null) || exit 0
         # Extract scale value (skip the marker prefix)
         selected_scale=$(echo "$choice" | awk '{for(i=1;i<=NF;i++){if($i~"x$"){print $i; exit}}}' | tr -d 'x')
