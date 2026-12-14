@@ -161,12 +161,16 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 -- Print         = area select -> clipboard
 -- Super+Print   = full screen -> file + clipboard
 -- Super+S+Print = area select -> file + clipboard
+-- The region selector dims the screen and outlines the selection in the current
+-- accent. It reads tokens.json at each press, so it follows the wallpaper.
+local slurp = [[slurp -b 00000066 -w 2 -c "$(jq -r .color.accent ~/.config/hypr/tokens.json)"]]
+
 hl.bind("Print", hl.dsp.exec_cmd(
-    [[grim -g "$(slurp)" - | wl-copy && notify-send -a "Screenshot" "Area copied to clipboard"]]))
+    [[grim -g "$(]] .. slurp .. [[)" - | wl-copy && notify-send -a "Screenshot" "Area copied to clipboard"]]))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(
     [[bash -c 'f=~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png && mkdir -p ~/Pictures && grim "$f" && wl-copy < "$f" && notify-send -a "Screenshot" "Saved & copied" "$f"']]))
 hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd(
-    [[bash -c 'f=~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png && mkdir -p ~/Pictures && grim -g "$(slurp)" "$f" && wl-copy < "$f" && notify-send -a "Screenshot" "Area saved & copied" "$f"']]))
+    [[bash -c 'f=~/Pictures/$(date +%Y-%m-%d_%H-%M-%S).png && mkdir -p ~/Pictures && grim -g "$(]] .. slurp .. [[)" "$f" && wl-copy < "$f" && notify-send -a "Screenshot" "Area saved & copied" "$f"']]))
 
 -- Screen locking
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("loginctl lock-session"))
