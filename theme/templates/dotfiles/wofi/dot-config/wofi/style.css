@@ -1,42 +1,44 @@
 /* Generated from theme/templates/dotfiles/wofi/dot-config/wofi/style.css. Edit that file, then run theme/render.py. */
-/* wofi-style.css */
+/* Launcher: a surface_1 panel, a surface_2 input, accent on the selected row. */
 * {
   font-family: "@{font.ui}", "@{font.icons}", sans-serif;
   font-size: @{font.size_ui}px;
 }
 
 window {
-  border: @{border.width}px solid @{color.accent};
+  border: @{border.hairline}px solid @{color.stroke};
   border-radius: @{radius.lg}px;
-  background-color: @{color.bg};
+  background-color: @{color.surface_1};
 }
 
 #outer-box {
-  background-color: @{color.bg};
+  background-color: transparent;
+  padding: @{space.sm}px;
 }
 
 #input {
-  background-color: @{color.surface};
+  background-color: @{color.surface_2};
   color: @{color.fg};
-  border-radius: @{radius.md}px;
-  padding: 8px 12px;
-  margin: 8px;
+  border: @{border.hairline}px solid @{color.stroke};
+  border-radius: @{radius.sm}px;
+  padding: @{space.sm}px @{space.md}px;
+  margin-bottom: @{space.sm}px;
 }
 
-#scroll {
-  background-color: @{color.bg};
+#input:focus {
+  border-color: @{color.accent};
 }
 
+#scroll,
 #inner-box {
-  background-color: @{color.bg};
+  background-color: transparent;
 }
 
 #entry {
-  background-color: @{color.bg};
+  background-color: transparent;
   color: @{color.fg};
-  padding: 6px 12px;
+  padding: @{space.sm}px @{space.md}px;
   border-radius: @{radius.sm}px;
-  margin: 2px 8px;
 }
 
 #entry:selected {
@@ -54,4 +56,5 @@ window {
 
 img {
   opacity: 1;
+  margin-right: @{space.sm}px;
 }

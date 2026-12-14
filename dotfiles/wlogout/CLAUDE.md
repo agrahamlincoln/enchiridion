@@ -18,4 +18,4 @@ The `icons/` directory contains hand-crafted SVG icons (lock, logout, suspend, r
 
 ## Colors
 
-Uses the shared palette: Arch Blue (`#1793d1`) for hover/active states, `#333333` for button backgrounds. See root `CLAUDE.md` for the full palette.
+Uses the design tokens: buttons are `surface_2`; hover and focus lighten to `surface_4` with an accent border, so the white labels and icons stay readable on any wallpaper accent.

@@ -4,36 +4,53 @@ Canonical reference for colors, semantic roles, and visual tokens shared across 
 
 ## Color Palette
 
-All configs share a unified palette derived from Tailwind CSS colors. The canonical source is `theme/tokens.toml`, which `theme/render.py` renders into each config (see Design Tokens in `CLAUDE.md`). Use a token in a template; do not introduce one-off hex values. The tables below describe the roles; the token file holds the values.
+All configs share one palette: Tailwind-derived state and terminal colours on a neutral grey ramp. The canonical source is `theme/tokens.toml`, which `theme/render.py` renders into each config (see Design Tokens in `CLAUDE.md`). Use a token in a template; do not introduce one-off hex values. The tables below describe the roles; the token file holds the values.
 
 | Role     | Normal  | Bright  |
 |----------|---------|---------|
-| Black    | #292524 | #525252 |
+| Black    | #1f1f1f | #7a7a7a |
 | Red      | #f43f5e | #fb7185 |
 | Green    | #22c55e | #4ade80 |
 | Yellow   | #fcd34d | #fde68a |
 | Blue     | #3b82f6 | #60a5fa |
 | Magenta  | #e879f9 | #f0abfc |
 | Cyan     | #06b6d4 | #22d3ee |
-| White    | #d4d4d8 | #e7e5e4 |
+| White    | #d4d4d4 | #f5f5f5 |
 
-The terminal palette above is the `[ansi]` table. The `[color]` table holds the UI roles:
+The terminal palette above is the `[ansi]` table. Its neutrals come from the surface ramp, and bright black is `#7a7a7a` so comments and autosuggestions reach 4.5:1 on the background.
+
+The `[color]` table holds the UI roles:
 
 | Token | Value | Use |
 |---|---|---|
-| `color.bg` | `#0a0a0a` | Window and panel background |
-| `color.surface_low` | `#292524` | Input fields and secondary boxes (Zen) |
-| `color.elevated` | `#2a2a2a` | Raised panels (Wayle) |
-| `color.surface` | `#333333` | Containers, inactive borders |
-| `color.surface_alt` | `#444444` | Hover, selection |
-| `color.border` | `#525252` | Quiet borders |
-| `color.fg` | `#d6d3d1` | Text |
-| `color.fg_muted` | `#a8a29e` | Secondary text |
+| `color.bg` | `#0a0a0a` | Windows, the bar, the terminal |
+| `color.surface_1` | `#141414` | Panels and menus that float over windows (launcher, dropdowns) |
+| `color.surface_2` | `#1f1f1f` | Inputs, cards, buttons at rest |
+| `color.surface_3` | `#2a2a2a` | Hover |
+| `color.surface_4` | `#363636` | Pressed, neutral selection (terminal selection) |
+| `color.stroke` | `#2e2e2e` | 1px hairline around a surface; inactive window border |
+| `color.stroke_strong` | `#525252` | Edge of a control that must be visible |
+| `color.fg` | `#d4d4d4` | Text |
+| `color.fg_muted` | `#a3a3a3` | Secondary text |
 | `color.fg_strong` | `#ffffff` | Lock screen text, power menu labels |
 | `color.accent` | `#1793d1` | Active, selected, focus. Replaced at runtime by the wallpaper accent (below) |
 | `color.on_accent` | `#0a0a0a` | Text on an accent background |
 | `color.critical` / `warning` / `success` / `info` | `#f43f5e` / `#d97706` / `#22c55e` / `#3b82f6` | State colors |
 | `color.lock_indicator` | `#fcd34d` | Caps lock and num lock on the lock screen |
+
+## Style: Quiet Layered Dark
+
+The desktop is neutral, dark and flat. One accent, taken from the wallpaper, is the only colour that is not a state.
+
+- **Depth is a step up the surface ramp.** A thing that sits on top of another is one step lighter and has a 1px `color.stroke` hairline. No drop shadows or gradients inside a surface; only windows cast a shadow.
+- **Neutrals are true grey.** No warm or cool tint, so any wallpaper accent sits on them.
+- **The accent marks one thing per surface**: the focused window's border, the selected row, the active workspace. Hover is `surface_3`, not the accent.
+- **Accent fills carry `color.on_accent` text.** Where text or an icon must stay white (power menu), use an accent border on a neutral surface in place of a fill.
+- **Text meets WCAG AA**: 4.5:1 for body text, 3:1 for large text and control edges. `fg` and `fg_muted` pass on every surface step.
+- **Spacing is on a 4px grid** (`space.xs` 4, `sm` 8, `md` 12, `lg` 16, `xl` 24). No other padding or margin values.
+- **Radius comes from one scale** (`radius.sm` 4, `md` 8, `lg` 12, `xl` 16). A nested corner is its parent's radius minus the padding between them: a 4px row in a 12px panel with 8px padding.
+- **Two font weights**: regular, and semibold for the one element that leads (the clock, a button label). No bold, medium or light.
+- **Motion is short.** `motion.fast` (0.12s) for hover and press, `motion.duration` (0.2s) for things that appear or move, both on `motion.easing`. Animate colour and opacity, not layout.
 
 ## Wallpaper Accent
 
@@ -54,8 +71,7 @@ wpaperd runs `~/.config/hypr/wallpaper-accent.py <display> <image>` on every wal
 | Green `#22c55e` | Transient success confirmations (auth passed, connected). Never for "normal/good" steady states — normal should be invisible (default text color) |
 | Amber `#d97706` | Warnings in persistent UI (battery mid, high resource use). Lower luminance than yellow to avoid outshining red alerts |
 | Yellow `#fcd34d` | High-visibility lock indicators (caps lock, num lock on lock screen) |
-| Surface `#333333` | Container backgrounds, inactive borders, default notification borders |
-| Alt Surface `#444444` | Hover states, secondary surfaces |
+| Surface ramp | See Style: steps mean depth, never state |
 
 ## Attention Hierarchy Principles
 
@@ -63,7 +79,7 @@ Saturated color on dark backgrounds triggers involuntary pre-attentive orienting
 
 - **Normal/good states should be invisible.** Don't color the battery green when it's fine. Use the default text color. Color only appears when attention is needed.
 - **Warning (amber) must not outshine critical (red).** Yellow #fcd34d has 3x the perceived luminance of red #f43f5e (Helmholtz-Kohlrausch effect). Use the lower-luminance amber #d97706 for warnings so red remains the most urgent signal.
-- **Notification borders reflect urgency.** Low → #525252 (invisible), Normal → #525252 (quiet), Critical → #f43f5e (demands attention). Don't use the accent color for routine notifications.
+- **Notification borders reflect urgency.** Low and Normal → `color.stroke_strong` (quiet), Critical → #f43f5e (demands attention). Don't use the accent color for routine notifications.
 
 ## Visual Design Tokens
 
@@ -71,11 +87,13 @@ Defined in `theme/tokens.toml` and used through templates.
 
 | Token | Value | Use |
 |---|---|---|
-| `radius.sm` / `md` / `lg` / `xl` | `6` / `8` / `10` / `16` | List rows / inputs / windows, menus and buttons / lock screen |
-| `border.width` / `border.emphasis` | `2` / `3` | Borders / lock screen password field |
+| `radius.sm` / `md` / `lg` / `xl` | `4` / `8` / `12` / `16` | Rows and inputs inside a panel / small menus, laptop windows / panels, desktop windows / lock screen field |
+| `space.xs` / `sm` / `md` / `lg` / `xl` | `4` / `8` / `12` / `16` / `24` | Padding, margins and gaps |
+| `border.hairline` / `width` / `emphasis` | `1` / `2` / `3` | Surface edges / focused window and focused control / lock screen password field |
 | `opacity.overlay` / `bar` | `0.8` / `0.85` | Power menu and lock hint / Wayle bar |
-| `motion.duration`, `motion.easing` | `0.3s`, `ease` | CSS transitions |
+| `motion.fast` / `duration`, `motion.easing` | `0.12s` / `0.2s`, `cubic-bezier(0.2, 0, 0, 1)` | CSS transitions |
 | `font.ui` / `mono` / `icons` | `Inter` / `Fira Code` / `FiraCode Nerd Font` | UI text / terminal / icon fallback |
+| `font.weight_regular` / `weight_strong` | `400` / `600` | The two weights (`style_regular` / `style_strong` name them for fontconfig) |
 | `host.desktop`, `host.laptop` | see file | Window gaps, rounding, shadow, blur and glow per host type |
 
 Not token-driven yet (set by hand):

@@ -40,6 +40,8 @@ def rgb(token):
 WHITE = rgb(TOKENS["color"]["fg_strong"])
 INK = rgb(TOKENS["color"]["bg"])
 UI_FONT = TOKENS["font"]["ui"]
+REGULAR = TOKENS["font"]["style_regular"]
+STRONG = TOKENS["font"]["style_strong"]
 MIN_WHITE = 3.0  # WCAG contrast minimum for large text
 MIN_INK = 4.5  # stricter: ink has no shadow or gradient to help it
 
@@ -177,7 +179,7 @@ def monitor_blocks(name, width, height, wallpaper):
         block(
             "label",
             text='cmd[update:60000] date +"%A, %B %-d"',
-            font_family=f"{UI_FONT} SemiBold",
+            font_family=f"{UI_FONT} {STRONG}",
             font_size=px(38),
             position=f"0, {-px(165)}",
             **text,
@@ -187,7 +189,7 @@ def monitor_blocks(name, width, height, wallpaper):
         block(
             "label",
             text='cmd[update:1000] date +"%-I:%M"',
-            font_family=f"{UI_FONT} Display SemiBold",
+            font_family=f"{UI_FONT} Display {STRONG}",
             font_size=px(188),
             position=f"0, {-px(200)}",
             **text,
@@ -203,7 +205,7 @@ def monitor_blocks(name, width, height, wallpaper):
             "shape",
             monitor=name,
             size=f"{px(580)}, {px(64)}",
-            color="rgba({}{:02x})".format(TOKENS["color"]["surface"][1:], round(TOKENS["opacity"]["overlay"] * 255)),
+            color="rgba({}{:02x})".format(TOKENS["color"]["surface_2"][1:], round(TOKENS["opacity"]["overlay"] * 255)),
             rounding=px(TOKENS["radius"]["xl"]),
             position=f"0, {center - px(32)}",
             halign="center",
@@ -217,7 +219,7 @@ def monitor_blocks(name, width, height, wallpaper):
             monitor=name,
             text=hint,
             color="rgb({})".format(TOKENS["color"]["fg_strong"][1:]),
-            font_family=f"{UI_FONT} Medium",
+            font_family=f"{UI_FONT} {REGULAR}",
             font_size=px(24),
             position=f"0, {center - px(18)}",
             halign="center",

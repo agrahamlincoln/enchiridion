@@ -23,25 +23,25 @@
   --arrowpanel-color: @{color.fg} !important;
 
   /* ── Surfaces ───────────────────────────────────────────────────────── */
-  --zen-colors-primary: @{color.surface} !important;           /* Surface */
-  --zen-colors-secondary: @{color.surface_low} !important;          /* Black normal */
+  --zen-colors-primary: @{color.surface_3} !important;           /* Surface */
+  --zen-colors-secondary: @{color.surface_2} !important;          /* Black normal */
   --zen-colors-tertiary: @{color.bg} !important;           /* Background */
-  --tab-selected-bgcolor: @{color.surface} !important;          /* Surface */
-  --zen-colors-input-bg: @{color.surface_low} !important;
+  --tab-selected-bgcolor: @{color.surface_3} !important;          /* Surface */
+  --zen-colors-input-bg: @{color.surface_2} !important;
 
   /* ── Borders ────────────────────────────────────────────────────────── */
-  --zen-colors-border: @{color.border} !important;             /* Bright black */
-  --zen-colors-border-contrast: @{color.surface_alt} !important;    /* Alt surface */
+  --zen-colors-border: @{color.stroke_strong} !important;             /* Bright black */
+  --zen-colors-border-contrast: @{color.surface_4} !important;    /* Alt surface */
 
   /* ── Hover / interaction ────────────────────────────────────────────── */
-  --zen-colors-hover-bg: @{color.surface_alt} !important;           /* Alt surface */
-  --zen-toolbar-element-bg-hover: @{color.surface_alt} !important;
+  --zen-colors-hover-bg: @{color.surface_4} !important;           /* Alt surface */
+  --zen-toolbar-element-bg-hover: @{color.surface_4} !important;
 
   /* ── URL bar ────────────────────────────────────────────────────────── */
-  --zen-urlbar-background: @{color.surface_low} !important;
-  --toolbar-field-background-color: @{color.surface_low} !important;
+  --zen-urlbar-background: @{color.surface_2} !important;
+  --toolbar-field-background-color: @{color.surface_2} !important;
   --toolbar-field-color: @{color.fg} !important;
-  --toolbar-field-focus-background-color: @{color.surface} !important;
+  --toolbar-field-focus-background-color: @{color.surface_3} !important;
   --toolbar-field-focus-color: @{color.fg} !important;
 
   /* ── Sidebar ────────────────────────────────────────────────────────── */
@@ -51,11 +51,11 @@
 
   /* ── New tab page ───────────────────────────────────────────────────── */
   --newtab-background-color: @{color.bg} !important;
-  --newtab-background-color-secondary: @{color.surface_low} !important;
+  --newtab-background-color-secondary: @{color.surface_2} !important;
   --newtab-text-primary-color: @{color.fg} !important;
   --newtab-wordmark-color: @{color.fg} !important;
   --newtab-primary-action-background: @{color.accent} !important;
-  --newtab-element-hover-color: @{color.surface_alt} !important;
+  --newtab-element-hover-color: @{color.surface_4} !important;
 
   /* ── Focus / accent ─────────────────────────────────────────────────── */
   --focus-outline-color: @{color.accent} !important;

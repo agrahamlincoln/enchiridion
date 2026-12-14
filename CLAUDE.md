@@ -60,7 +60,7 @@ Most changes touch multiple files. Before considering a change complete, check e
 | Change type | Files to check |
 |---|---|
 | **Color, font, border-radius or border width** | `theme/tokens.toml`, then `theme/render.py` (see Design Tokens). Not token-driven yet: GTK settings.ini, bash-prompt.sh, sketchybar |
-| **Spacing or padding** | wayle config.base.toml template (rounding), wofi and wlogout style.css templates, lock.py; window gaps are `[host.*]` tokens |
+| **Spacing or padding** | `[space]` tokens in the templates; window gaps are `[host.*]` tokens. Values stay on the 4px grid (see Style in `docs/design-system.md`) |
 | **Wlogout invocation** | hyprland.lua (keybind + XF86PowerOff), wayle config.base.toml (power module) |
 | **Suspend/hibernate** | hypridle.conf, wlogout layout, setup.sh (swap/hibernate + lid sections), logind + sleep.conf.d drop-ins |
 | **Screenshot workflow** | hyprland.lua keybinds (3 binds: Print, Super+Print, Super+Shift+Print) |
@@ -69,7 +69,7 @@ Most changes touch multiple files. Before considering a change complete, check e
 
 ### Design Tokens
 
-`theme/tokens.toml` is the single source of colors, fonts, radii, border widths, opacity and per-host gaps. `theme/render.py` renders it into each tool's config:
+`theme/tokens.toml` is the single source of colors, fonts, spacing, radii, border widths, opacity, motion and per-host gaps. `theme/render.py` renders it into each tool's config:
 
 - Files under `theme/templates/` mirror the repo tree and render to the same path. The rendered files are gitignored machine state and carry a "Generated from" header: **edit the template, never the rendered file.**
 - Hyprland reads `tokens.lua` (see `appearance.lua`) and `lock.py` reads `tokens.json`; both are generated in full.

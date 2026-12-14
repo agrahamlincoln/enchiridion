@@ -20,15 +20,17 @@ button {
     background-repeat: no-repeat;
     background-position: center;
     background-size: 25%;
-    background-color: @{color.surface | rgba:opacity.overlay};
-    border: @{border.width}px solid @{color.surface};
-    margin: 5px;
+    background-color: @{color.surface_2 | rgba:opacity.overlay};
+    border: @{border.hairline}px solid @{color.stroke};
+    margin: @{space.xs}px;
     border-radius: @{radius.lg}px;
-    transition: all @{motion.duration} @{motion.easing};
+    transition: background-color @{motion.fast} @{motion.easing}, border-color @{motion.fast} @{motion.easing};
 }
 
 button:focus, button:active, button:hover {
-    background-color: @{color.accent | rgba:opacity.overlay};
+    /* A lighter surface and an accent edge, not an accent fill: the white
+       label and icon stay readable on any wallpaper accent. */
+    background-color: @{color.surface_4 | rgba:opacity.overlay};
     border: @{border.width}px solid @{color.accent};
     outline-style: none;
 }
@@ -54,10 +56,6 @@ button:focus, button:active, button:hover {
 }
 
 button label {
-    font-weight: bold;
+    font-weight: @{font.weight_strong};
     text-shadow: 1px 1px 3px @{color.scrim | rgba:opacity.overlay};
-}
-
-button:hover label {
-    text-shadow: 1px 1px 3px @{color.accent | rgba:opacity.overlay};
 }

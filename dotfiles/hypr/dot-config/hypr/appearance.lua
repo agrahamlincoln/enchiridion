@@ -24,7 +24,7 @@ hl.config({
 
         col = {
             active_border   = rgba(color.accent),
-            inactive_border = rgba(color.surface),
+            inactive_border = rgba(color.stroke),
         },
     },
 

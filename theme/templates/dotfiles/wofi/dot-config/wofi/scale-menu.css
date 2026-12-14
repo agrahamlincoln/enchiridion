@@ -1,35 +1,30 @@
 /* Generated from theme/templates/dotfiles/wofi/dot-config/wofi/scale-menu.css. Edit that file, then run theme/render.py. */
-/* Compact dropdown style for the display scale picker: tight padding, UI font. */
+/* Compact dropdown for the display scale picker: a surface_1 menu, tight rows. */
 
 window {
-  background-color: @{color.surface};
-  border: @{border.width}px solid @{color.accent};
-  border-radius: @{radius.lg}px;
-  margin-top: 4px;
+  background-color: @{color.surface_1};
+  border: @{border.hairline}px solid @{color.stroke};
+  border-radius: @{radius.md}px;
+  margin-top: @{space.xs}px;
   font-family: "@{font.ui}", "@{font.icons}", sans-serif;
   font-size: @{font.size_small}px;
 }
 
 #outer-box {
-  background-color: @{color.surface};
-  border-radius: @{radius.lg}px;
-  padding: 4px;
+  background-color: transparent;
+  padding: @{space.xs}px;
 }
 
-#scroll {
-  background-color: @{color.surface};
-}
-
+#scroll,
 #inner-box {
-  background-color: @{color.surface};
+  background-color: transparent;
 }
 
 #entry {
-  background-color: @{color.surface};
-  color: @{ansi.white};
-  padding: 4px 12px;
+  background-color: transparent;
+  color: @{color.fg};
+  padding: @{space.xs}px @{space.md}px;
   border-radius: @{radius.sm}px;
-  margin: 1px 0;
 }
 
 #entry:selected {
@@ -38,7 +33,7 @@ window {
 }
 
 #text {
-  color: @{ansi.white};
+  color: @{color.fg};
 }
 
 #text:selected {

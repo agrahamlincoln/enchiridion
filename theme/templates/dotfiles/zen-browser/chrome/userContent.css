@@ -8,11 +8,11 @@
     --in-content-page-background: @{color.bg} !important;
     --in-content-page-color: @{color.fg} !important;
     --in-content-text-color: @{color.fg} !important;
-    --in-content-box-background: @{color.surface_low} !important;
+    --in-content-box-background: @{color.surface_2} !important;
     --in-content-primary-button-background: @{color.accent} !important;
     --in-content-primary-button-background-hover: @{color.accent_hover} !important;
     --in-content-primary-button-background-active: @{color.accent_active} !important;
-    --in-content-primary-button-text-color: @{color.bg} !important;
-    --background-color-box: @{color.surface_low} !important;
+    --in-content-primary-button-text-color: @{color.on_accent} !important;
+    --background-color-box: @{color.surface_2} !important;
   }
 }

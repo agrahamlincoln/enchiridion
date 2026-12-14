@@ -16,8 +16,8 @@ rounding = "md"
 
 [styling.palette]
 bg = "@{color.bg}"
-surface = "@{color.surface}"
-elevated = "@{color.elevated}"
+surface = "@{color.surface_1}"
+elevated = "@{color.surface_2}"
 fg = "@{color.fg}"
 fg-muted = "@{color.fg_muted}"
 primary = "@{color.accent}"

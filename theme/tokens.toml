@@ -5,21 +5,26 @@
 # explains the roles and the rules for using them.
 
 [color]
-# Surfaces, darkest to lightest.
-bg = "#0a0a0a"
-surface_low = "#292524"
-elevated = "#2a2a2a"
-surface = "#333333"
-surface_alt = "#444444"
-border = "#525252"
+# Surfaces: one neutral ramp, darkest to lightest. Depth comes from stepping up
+# the ramp, not from borders or shadows.
+bg = "#0a0a0a"          # windows, the bar, the terminal
+surface_1 = "#141414"   # panels and menus that float over windows
+surface_2 = "#1f1f1f"   # inputs, cards, buttons at rest
+surface_3 = "#2a2a2a"   # hover
+surface_4 = "#363636"   # pressed, neutral selection
+# Hairlines. stroke separates a surface from what is behind it; stroke_strong
+# is for a control that needs a visible edge.
+stroke = "#2e2e2e"
+stroke_strong = "#525252"
 scrim = "#000000"
 
 # Text.
-fg = "#d6d3d1"
-fg_muted = "#a8a29e"
+fg = "#d4d4d4"
+fg_muted = "#a3a3a3"
 fg_strong = "#ffffff"
 
-# Arch Blue is the only interactive accent.
+# The only interactive accent. Arch Blue is the base; wallpaper-accent.py
+# overrides these three per machine from the current wallpaper.
 accent = "#1793d1"
 accent_hover = "#60a5fa"
 accent_active = "#3b82f6"
@@ -36,40 +41,56 @@ lock_indicator = "#fcd34d"
 
 # Terminal palette (kitty colours 0-15).
 [ansi]
-black = "#292524"
+black = "#1f1f1f"
 red = "#f43f5e"
 green = "#22c55e"
 yellow = "#fcd34d"
 blue = "#3b82f6"
 magenta = "#e879f9"
 cyan = "#06b6d4"
-white = "#d4d4d8"
-bright_black = "#525252"
+white = "#d4d4d4"
+bright_black = "#7a7a7a"
 bright_red = "#fb7185"
 bright_green = "#4ade80"
 bright_yellow = "#fde68a"
 bright_blue = "#60a5fa"
 bright_magenta = "#f0abfc"
 bright_cyan = "#22d3ee"
-bright_white = "#e7e5e4"
+bright_white = "#f5f5f5"
 
 [font]
 ui = "Inter"
 mono = "Fira Code"
 icons = "FiraCode Nerd Font"
-size_ui = 14
 size_small = 13
+size_ui = 14
 size_title = 20
 size_terminal = 11.0
+# Two weights only: regular for everything, strong for the one thing on a
+# surface that leads.
+weight_regular = 400
+weight_strong = 600
+style_regular = "Regular"
+style_strong = "SemiBold"
 
-# Corner radius in logical pixels.
+# Spacing in logical pixels, on a 4px grid. Padding, margins and gaps use these.
+[space]
+xs = 4
+sm = 8
+md = 12
+lg = 16
+xl = 24
+
+# Corner radius in logical pixels. A nested corner is its parent's radius minus
+# the padding between them (a 4px row inside a 12px panel with 8px padding).
 [radius]
-sm = 6
+sm = 4
 md = 8
-lg = 10
+lg = 12
 xl = 16
 
 [border]
+hairline = 1
 width = 2
 emphasis = 3
 
@@ -79,15 +100,17 @@ bar = 0.85
 shadow = 0.7333
 glow = 0.4
 
+# fast is for hover and press feedback, duration for things that move or appear.
 [motion]
-duration = "0.3s"
-easing = "ease"
+fast = "0.12s"
+duration = "0.2s"
+easing = "cubic-bezier(0.2, 0, 0, 1)"
 
 # Density and effects that differ by host type (~/.config/hypr/host-type).
 [host.desktop]
-gaps_in = 5
-gaps_out = 20
-rounding = 10
+gaps_in = 4
+gaps_out = 16
+rounding = 12
 shadow_range = 4
 shadow_power = 3
 blur_size = 3
@@ -95,7 +118,7 @@ glow_range = 8
 
 [host.laptop]
 gaps_in = 2
-gaps_out = 5
+gaps_out = 4
 rounding = 8
 shadow_range = 3
 shadow_power = 2
