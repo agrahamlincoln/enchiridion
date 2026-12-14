@@ -2,7 +2,7 @@
 # Generate Wayle's config.toml from config.base.toml plus host-type overrides.
 # wayle.sh runs this at launch and wallpaper-accent.py runs it when the accent
 # changes; Wayle reloads the file when it is rewritten.
-#   - Desktop: bar scale 1.0, no battery or backlight modules
+#   - Desktop: bar scale 1.0, no battery or brightness modules
 #   - Laptop:  bar scale 0.8, all modules enabled (base config defaults)
 
 set -euo pipefail
@@ -22,6 +22,6 @@ fi
 # Write to a temporary file and rename, so Wayle never reads a half-written config.
 cp "$BASE_CONFIG" "$CONFIG.tmp"
 if [[ "$HOST_TYPE" == "desktop" ]]; then
-    sed -i -e 's/^scale = 0\.8$/scale = 1.0/' -e 's/"battery", //' -e 's/"custom-backlight", //' "$CONFIG.tmp"
+    sed -i -e 's/^scale = 0\.8$/scale = 1.0/' -e 's/"battery", //' -e 's/"brightness", //' "$CONFIG.tmp"
 fi
 mv "$CONFIG.tmp" "$CONFIG"

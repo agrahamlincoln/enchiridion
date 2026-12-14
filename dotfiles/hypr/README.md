@@ -5,7 +5,7 @@ hyprlock
 rofi
 kitty
 thunar
-waybar
+wayle
 hyprsunset
 phinger-cursors
 woff2-font-awesome

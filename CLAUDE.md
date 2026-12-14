@@ -42,7 +42,7 @@ Edit the source files in `hosts/<type>/` and `hosts/<layout>/`. Hyprland reads L
 
 Configs work on every machine without hostname checks:
 
-- Adapt to effective display width (`resolution / scale`), not monitor names: **compact** (< 2000px) is icon-only with tooltips, **full** (>= 2000px) adds text labels.
+- Adapt to effective display size (`resolution / scale`), not monitor names.
 - Host type (`desktop`/`laptop`) controls gaps, blur and shadows, not machine identity.
 - Pixel values (wlogout margins, hyprlock sizing) must work from 1080p to 4K.
 - `setup.sh` auto-detects hardware (fingerprint, bluetooth, TPM, SOF audio) and configures only what is present.

@@ -12,7 +12,7 @@ Linux-only desktop shell replacing both Waybar (statusbar) and mako (notificatio
 |---|---|---|
 | `bar.scale` | `0.8` | `1.0` |
 | Battery module | enabled | removed |
-| Backlight module | enabled | removed |
+| Brightness module | enabled | removed |
 
 The base config represents laptop defaults. Desktop overrides are applied via `sed` in `generate-config.sh`. Edit the `config.base.toml` template for shared changes, edit the sed commands in `generate-config.sh` to change what differs per host type.
 

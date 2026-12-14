@@ -11,7 +11,7 @@ This repository contains configurations for a variety of tools, including:
 *   **Window Managers:** Hyprland
 *   **Editors:** Vim, Zed
 *   **Terminal:** Kitty
-*   **Status Bars:** Waybar, Sketchybar
+*   **Status Bars:** Wayle, Sketchybar
 *   **Shell:** Bash, with a custom prompt and virtualenvwrapper support
 *   **Other Tools:** Git, Hyprsunset, and more.
 

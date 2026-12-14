@@ -12,7 +12,7 @@
 # Usage:
 #   hypr-scale.sh list              # List all valid scales for the focused monitor
 #   hypr-scale.sh list --json       # List as JSON lines (for wayle custom dropdown)
-#   hypr-scale.sh get               # Print current scale as JSON (for waybar)
+#   hypr-scale.sh get               # Print current scale as JSON (for the Wayle bar)
 #   hypr-scale.sh set <scale>       # Apply a specific scale
 #   hypr-scale.sh up                # Switch to the next higher scale (smaller UI)
 #   hypr-scale.sh down              # Switch to the next lower scale (larger UI)
