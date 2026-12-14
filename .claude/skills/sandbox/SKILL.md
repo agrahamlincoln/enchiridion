@@ -61,6 +61,8 @@ sandbox/sandbox.sh down
 | Lock the screen | `sandbox.sh exec '~/.config/hypr/lock.py'`, then `shot` |
 | Unlock | `sandbox.sh type sandbox`, `sandbox.sh key ret` |
 | Press keys | `sandbox.sh key meta_l-ret`, `sandbox.sh key esc` |
+| Screenshot the graphical greeter | `sandbox.sh up --no-login`, then `sandbox.sh greeter file.png` (after `sudo bash system/greeter/install.sh` in the guest) |
+| Click | `sandbox.sh click 2200 20` (pixel position in a `shot` screenshot) |
 | Screenshot the ly greeter | `sandbox.sh up --no-login`, `sandbox.sh console`, then `sandbox.sh login` |
 | Shell in the guest | `sandbox.sh ssh [cmd]` |
 | Apply new or removed dotfiles | `sandbox.sh setup` |

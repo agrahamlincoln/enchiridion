@@ -27,8 +27,10 @@
 #   run <cmd...>           Run a command in the session and wait for it
 #   hypr <args...>         hyprctl in the guest
 #   shot [file.png]        Screenshot the Hyprland session (grim)
-#   console [file.png]     Screenshot the text console (ly greeter, boot)
+#   console [file.png]     Screenshot the display itself (ly greeter, boot)
+#   greeter [file.png]     Screenshot the graphical greeter (system/greeter)
 #   key <combo>            Send a key combination, e.g. ret, ctrl-alt-f2
+#   click <x> <y>          Left-click at a pixel position in a `shot` screenshot
 #   type <text>            Type lowercase letters, digits and spaces (physical
 #                          keys: with --kb dvorak the guest remaps them)
 #   vt <n>                 Switch the guest to virtual terminal n (ly is on 1)
@@ -229,6 +231,7 @@ start_vm() {
         -device "virtio-net-pci,netdev=net0"
         -virtfs "local,path=$TREE,mount_tag=enchiridion,security_model=none,id=tree"
         -device "virtio-vga-gl,xres=$width,yres=$height"
+        -device virtio-tablet-pci
         -display "$display"
         -qmp "unix:$QMP_SOCK,server=on,wait=off"
         -serial "file:$SERIAL_LOG"
@@ -367,7 +370,13 @@ login() {
     local attempt deadline
     for attempt in 1 2 3; do
         sleep 3
-        gssh sudo test -e /etc/ly/save.txt || send_keys down
+        if gssh systemctl is-active --quiet greetd.service; then
+            # ReGreet (system/greeter): the password field has focus once the
+            # greeter's compositor is up.
+            sleep 5
+        else
+            gssh sudo test -e /etc/ly/save.txt || send_keys down
+        fi
         cmd_type "$GUEST_PASSWORD"
         send_keys ret
         deadline=$((SECONDS + 20))
@@ -377,7 +386,7 @@ login() {
         done
         info "login attempt $attempt did not start Hyprland; retrying."
     done
-    die "could not log in through ly. Look at the greeter with: sandbox.sh console"
+    die "could not log in at the greeter. Look at the greeter with: sandbox.sh console"
 }
 
 cmd_login() {
@@ -418,9 +427,10 @@ cmd_up() {
     echo "$kb" > "$HYPR_DIR/kb-layout"
     echo "$scale" > "$HYPR_DIR/monitor-scale"
 
+    echo "$width $height" > "$STATE/resolution"
     start_vm "$DISK" "$width" "$height" "$display"
     wait_for_ssh 180
-    gssh 'until systemctl is-active --quiet ly@tty1.service; do sleep 1; done'
+    gssh 'until systemctl is-active --quiet ly@tty1.service || systemctl is-active --quiet greetd.service; do sleep 1; done'
     if (( do_login )); then
         cmd_login
     fi
@@ -482,12 +492,42 @@ PYTHON
     echo "$out"
 }
 
+# The graphical greeter runs in its own Wayland session as the greeter user,
+# which neither `shot` (the user's session) nor `console` (stale under GL) sees.
+cmd_greeter() {
+    require_running
+    local out
+    out="$(shot_path "${1:-}" greeter)"
+    # shellcheck disable=SC2016  # expanded in the guest
+    gssh 'uid=$(id -u greeter) && display=$(sudo ls /run/user/$uid | grep -E "^wayland-[0-9]+$" | head -1) \
+        && sudo -u greeter env XDG_RUNTIME_DIR=/run/user/$uid WAYLAND_DISPLAY=$display grim -' > "$out" \
+        || die "no graphical greeter is running"
+    echo "$out"
+}
+
 cmd_key() {
     require_running
     [[ $# -eq 1 ]] || die "usage: sandbox.sh key <combo>, e.g. ret or ctrl-alt-f2"
     local codes
     IFS=- read -ra codes <<< "$1"
     send_keys "${codes[@]}"
+}
+
+# The tablet device takes absolute positions on a 0..32767 scale per axis.
+cmd_click() {
+    require_running
+    [[ $# -eq 2 ]] || die "usage: sandbox.sh click <x> <y> (pixels in a shot screenshot)"
+    local width height x y
+    read -r width height < "$STATE/resolution"
+    x=$(( $1 * 32767 / (width - 1) ))
+    y=$(( $2 * 32767 / (height - 1) ))
+    local move="{\"type\":\"abs\",\"data\":{\"axis\":\"x\",\"value\":$x}},{\"type\":\"abs\",\"data\":{\"axis\":\"y\",\"value\":$y}}"
+    local button
+    qmp "{\"execute\":\"input-send-event\",\"arguments\":{\"events\":[$move]}}" >/dev/null
+    for button in true false; do
+        qmp "{\"execute\":\"input-send-event\",\"arguments\":{\"events\":[{\"type\":\"btn\",\"data\":{\"button\":\"left\",\"down\":$button}}]}}" >/dev/null
+        sleep 0.05
+    done
 }
 
 cmd_type() {
@@ -520,7 +560,9 @@ main() {
         hypr) require_running; grun hyprctl "$@" ;;
         shot) cmd_shot "$@" ;;
         console) cmd_console "$@" ;;
+        greeter) cmd_greeter "$@" ;;
         key) cmd_key "$@" ;;
+        click) cmd_click "$@" ;;
         type) cmd_type "$@" ;;
         vt) require_running; gssh sudo chvt "${1:?usage: sandbox.sh vt <n>}" ;;
         setup) require_running; gssh bash "$GUEST_TREE/setup.sh" ;;
