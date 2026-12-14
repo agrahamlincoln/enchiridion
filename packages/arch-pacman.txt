@@ -41,6 +41,7 @@ loupe
 # Icon theme
 papirus-icon-theme
 adw-gtk-theme
+qt6ct
 
 # Fonts
 ttf-firacode-nerd

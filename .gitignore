@@ -21,6 +21,8 @@ dotfiles/gtk/dot-config/gtk-3.0/gtk.css
 dotfiles/gtk/dot-config/gtk-3.0/settings.ini
 dotfiles/gtk/dot-config/gtk-4.0/gtk.css
 dotfiles/gtk/dot-config/gtk-4.0/settings.ini
+dotfiles/qt6ct/dot-config/qt6ct/colors/enchiridion.conf
+dotfiles/qt6ct/dot-config/qt6ct/qt6ct.conf
 dotfiles/rofi/dot-config/rofi/scale-menu.rasi
 dotfiles/rofi/dot-config/rofi/theme.rasi
 dotfiles/zen-browser/chrome/userChrome.css

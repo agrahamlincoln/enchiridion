@@ -60,8 +60,8 @@ hl.env("HYPRCURSOR_SIZE", "32")
 
 -- GTK apps take their theme (adw-gtk3-dark) and colours from settings.ini and
 -- the generated gtk.css. GTK_THEME must stay unset: it overrides both and
--- breaks libadwaita apps. Qt apps follow the GTK theme.
-hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
+-- breaks libadwaita apps. Qt apps take the same palette through qt6ct.
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
 -----------------------
 ---- LOOK AND FEEL ----
