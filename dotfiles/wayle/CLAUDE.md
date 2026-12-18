@@ -30,6 +30,10 @@ The package (`wayle-agrahamlincoln`) installs bundled icons to `/usr/share/wayle
 
 Modules with numeric metrics support dynamic color thresholds via `[[modules.<name>.thresholds]]` TOML arrays. Each entry has `above` and/or `below` conditions with color overrides. Follow the attention hierarchy: normal states invisible, amber (`#d97706`) for warning, red (`#f43f5e`) for critical.
 
+## Styles
+
+`styles/index.scss` is rendered from its template too. Wayle gets only five palette colours and mixes the rest (hover, overlay, borders, `fg-subtle`) toward the text colour, which lands off the surface ramp and puts `fg-subtle` below AA. The stylesheet's `:root` block sets those variables from the tokens, along with the font weights and durations. Wayle appends this file after its own theme CSS, so a `:root` variable here wins. Map a Wayle variable here, not one module at a time.
+
 ## Logging
 
 All output is routed to the systemd journal:

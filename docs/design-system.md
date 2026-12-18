@@ -79,6 +79,7 @@ Saturated color on dark backgrounds triggers involuntary pre-attentive orienting
 
 - **Normal/good states should be invisible.** Don't color the battery green when it's fine. Use the default text color. Color only appears when attention is needed.
 - **Warning (amber) must not outshine critical (red).** Yellow #fcd34d has 3x the perceived luminance of red #f43f5e (Helmholtz-Kohlrausch effect). Use the lower-luminance amber #d97706 for warnings so red remains the most urgent signal.
+- **Counts are not alerts.** An unread-notification or update count stays in the default text colour; amber and red belong to thresholds such as CPU, RAM, battery and temperature.
 - **Notification borders reflect urgency.** Low and Normal → `color.stroke_strong` (quiet), Critical → #f43f5e (demands attention). Don't use the accent color for routine notifications; `styles/index.scss` overrides Wayle's accent bar and icon on them.
 
 ## Visual Design Tokens

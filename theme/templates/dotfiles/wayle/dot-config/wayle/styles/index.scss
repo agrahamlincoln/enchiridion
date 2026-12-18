@@ -2,14 +2,70 @@
 // Custom Wayle styles. Anything here overrides the built-in styling.
 // Use @import "name" to bring in _name.scss from this folder.
 
-// Wayle draws the active workspace's number and icons in a mid grey that is
-// about 3.6:1 on the accent. Use the on-accent colour so they reach AA.
-.workspace.active.indicator-background {
-  .workspace-label,
-  .workspace-icon,
-  .workspace-custom-icon,
-  .workspace-divider {
-    color: @{color.on_accent};
+// Wayle takes five palette colours and derives the rest by mixing toward the
+// text colour, which lands off the surface ramp. Wayle loads this file after
+// its own theme, so these replace the derived values with the tokens.
+:root {
+  // Surfaces and strokes. Wayle sets overlay (an icon well or row on a card)
+  // and hover on top of elevated (surface_2), so each is one ramp step above
+  // the last. bg-active, the step after surface_4, keeps Wayle's mix.
+  --bg-overlay: @{color.surface_3};
+  --bg-hover: @{color.surface_4};
+  --border-subtle: @{color.stroke};
+  --border-default: @{color.stroke};
+  --border-strong: @{color.stroke_strong};
+
+  // Text. Wayle's third tier, fg-subtle, is half-transparent text at 3.3 to
+  // 3.9:1, below AA. The design system has two tiers, so it becomes fg_muted.
+  --fg-subtle: @{color.fg_muted};
+  --fg-on-accent: @{color.on_accent};
+
+  // The accent's hover shade comes from the wallpaper accent, not a mix.
+  --accent-hover: @{color.accent_hover};
+
+  // Two weights: medium drops to regular, every bold to semibold.
+  --weight-medium: @{font.weight_regular};
+  --weight-bold: @{font.weight_strong};
+  --weight-bold2: @{font.weight_strong};
+  --weight-bold3: @{font.weight_strong};
+
+  // Motion. Wayle's transitions name only a duration, so the easing stays
+  // GTK's default ease.
+  --duration-super-fast: @{motion.fast};
+  --duration-fast: @{motion.fast};
+  --duration-normal: @{motion.duration};
+  --duration-slow: @{motion.duration};
+}
+
+// Bar buttons have no background, so Wayle's brightness filter on hover shows
+// nothing. The bar is bg, so hover is surface_3.
+menubutton.bar-button:hover > button.toggle {
+  background-color: @{color.surface_3};
+}
+
+// Hover on a workspace is a surface step too, not an accent tint: the accent
+// marks only the active workspace.
+.workspaces .workspace:hover:not(.active) {
+  background-color: @{color.surface_3};
+}
+
+// The clock is the one element on the bar that leads. The workspace numbers
+// drop to regular; the accent fill already marks the active one.
+.clock menubutton.bar-button .bar-button-label {
+  font-weight: @{font.weight_strong};
+}
+
+.workspaces .workspace-label,
+.workspaces .workspace-divider {
+  font-weight: @{font.weight_regular};
+}
+
+// The temperature alert is amber from 70°C; its command adds temp-critical at
+// 85°C, which turns it red.
+.custom.temp-critical menubutton.bar-button {
+  .bar-button-label,
+  > button.toggle image {
+    color: @{color.critical};
   }
 }
 

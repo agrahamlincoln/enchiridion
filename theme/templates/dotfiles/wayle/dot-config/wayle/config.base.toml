@@ -37,16 +37,17 @@ location = "top"
 inset-edge = 0.0
 inset-ends = 0.0
 
-# Spacing
+# Spacing. Groups read by proximity: the gap between modules and groups is
+# about three times the gap inside a group.
 padding = 0.4
 padding-ends = 0.7
-module-gap = 0.33
+module-gap = 0.75
 
 # Appearance
 bg = "bg-base"
 background-opacity = @{opacity.bar | percent}
 rounding = "none"
-shadow = "drop"
+shadow = "none"
 border-location = "none"
 
 # Buttons — no backgrounds, no icon containers, just icons and text
@@ -63,8 +64,8 @@ button-group-module-gap = 0.33
 button-group-padding = 0.0
 button-group-opacity = 0
 
-# Dropdowns
-dropdown-shadow = true
+# Dropdowns. Only windows cast a shadow; a dropdown keeps its hairline.
+dropdown-shadow = false
 dropdown-autohide = true
 
 # ---------------------------------------------------------------------------
@@ -248,7 +249,7 @@ left-click = "dropdown:dashboard"
 icon-bg-color = "transparent"
 icon-color = "fg-default"
 
-# Notifications — monochrome until unread pile up
+# Notifications — unread is a normal state, so the count stays uncoloured
 [modules.notification]
 icon-show = true
 label-show = true
@@ -262,16 +263,6 @@ label-color = "fg-default"
 button-bg-color = "transparent"
 border-show = false
 border-color = "transparent"
-
-[[modules.notification.thresholds]]
-above = 1
-icon-color = "@{color.warning}"
-label-color = "@{color.warning}"
-
-[[modules.notification.thresholds]]
-above = 5
-icon-color = "@{color.critical}"
-label-color = "@{color.critical}"
 
 # System tray
 [modules.systray]
@@ -343,20 +334,22 @@ icon-bg-color = "transparent"
 button-bg-color = "transparent"
 label-color = "yellow"
 
-# Temperature alert — only visible above 70°C
+# Temperature alert — only visible from 70°C, amber like CPU and RAM. From
+# 85°C the command adds the temp-critical class, which styles/index.scss
+# turns red.
 [[modules.custom]]
 id = "temp-alert"
-command = "bash -c 'temp=$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null); temp=$((temp / 1000)); if (( temp >= 70 )); then printf \"{\\\"text\\\":\\\"%d°C\\\",\\\"tooltip\\\":\\\"CPU Temperature: %d°C\\\"}\" \"$temp\" \"$temp\"; fi'"
+command = "bash -c 'temp=$(cat /sys/class/thermal/thermal_zone0/temp 2>/dev/null); temp=$((temp / 1000)); if (( temp >= 85 )); then class=temp-critical; else class=; fi; if (( temp >= 70 )); then printf \"{\\\"text\\\":\\\"%d°C\\\",\\\"tooltip\\\":\\\"CPU Temperature: %d°C\\\",\\\"class\\\":\\\"%s\\\"}\" \"$temp\" \"$temp\" \"$class\"; fi'"
 mode = "poll"
 interval-ms = 5000
 icon-name = "ld-thermometer-symbolic"
 hide-if-empty = true
 icon-show = true
 label-show = true
-icon-color = "red"
+icon-color = "yellow"
 icon-bg-color = "transparent"
 button-bg-color = "transparent"
-label-color = "red"
+label-color = "yellow"
 
 # Media — auto-hides when nothing is playing
 [[modules.custom]]
