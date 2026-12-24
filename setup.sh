@@ -501,10 +501,22 @@ else
     # Create the user unit directory first. Otherwise stow links the whole of
     # ~/.config/systemd into the hypr package, and every unit installed or
     # enabled later is written into this repo.
-    mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+    # The same goes for gtk-3.0, where GTK writes this machine's bookmarks.
+    mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user" "$HOME/.config/gtk-3.0"
     for target in kitty hypr wayle wlogout zed vim rofi gtk qt6ct wpaperd thumbnailers; do
         stow_target "$target"
     done
+
+    # File chooser bookmarks are per machine, so they are not stowed. Only the
+    # projects folder is added everywhere. A link here is left over from when
+    # the gtk package held the file.
+    GTK_BOOKMARKS="$HOME/.config/gtk-3.0/bookmarks"
+    if [[ -L "$GTK_BOOKMARKS" ]]; then
+        rm "$GTK_BOOKMARKS"
+    fi
+    if ! grep -qxF "file://$HOME/projects" "$GTK_BOOKMARKS" 2>/dev/null; then
+        echo "file://$HOME/projects" >> "$GTK_BOOKMARKS"
+    fi
 fi
 popd > /dev/null
 
