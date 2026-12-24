@@ -19,7 +19,7 @@ die() { echo "install.sh: $*" >&2; exit 1; }
 
 if [[ "${1:-}" == "--revert" ]]; then
     systemctl disable greetd.service
-    systemctl enable ly@tty1.service
+    systemctl enable ly@tty2.service
     echo "- ly is the login screen again from the next boot."
     exit 0
 fi
@@ -56,9 +56,12 @@ if [[ ! -s /var/lib/regreet/state.toml ]]; then
     chown greeter:greeter /var/lib/regreet/state.toml
 fi
 
-if systemctl is-enabled --quiet ly@tty1.service 2>/dev/null; then
-    systemctl disable ly@tty1.service
-fi
+# ly may run on any tty (Arch's default is tty2), so disable every instance.
+for unit in /etc/systemd/system/*.wants/ly@*.service; do
+    if [[ -L "$unit" ]]; then
+        systemctl disable "$(basename "$unit")"
+    fi
+done
 systemctl enable greetd.service
 
 echo "- greetd + ReGreet is the login screen from the next boot."
