@@ -18,13 +18,15 @@ read_packages() {
     grep -v '^\s*#' "$REPO_DIR/packages/$1" | grep -v '^\s*$' | tr '\n' ' '
 }
 
-# Helper: stow a dotfiles target idempotently
+# Helper: stow a dotfiles target idempotently. Stow succeeds when the links
+# already exist; it fails, and links nothing, when a real file is in the way.
 stow_target() {
-    local target="$1"
-    if stow -t ~ --dotfiles --ignore='CLAUDE\.md' --ignore='README\.md' -S "$target" 2>/dev/null; then
+    local target="$1" output
+    if output="$(stow -t ~ --dotfiles --ignore='CLAUDE\.md' --ignore='README\.md' -S "$target" 2>&1)"; then
         echo "  Stowed $target."
     else
-        echo "  - $target already stowed."
+        echo "  ERROR: $target was not stowed. Move the conflicting files away and re-run:" >&2
+        echo "$output" >&2
     fi
 }
 
