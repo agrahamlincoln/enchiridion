@@ -175,8 +175,8 @@ When the flag exists:
 
 Infrastructure (set up on all LUKS+systemd-boot machines by `setup.sh`):
 1. **Swap file** at `/swapfile`, sized to RAM (>= RAM required for hibernate)
-2. **Kernel params**: `resume=/dev/mapper/cryptroot resume_offset=<N>` in boot entry
-3. **No extra initramfs hook** needed — systemd-based initramfs (`sd-encrypt`) handles resume natively
+2. **Kernel params**: `resume=/dev/mapper/cryptroot resume_offset=<N>` in every boot entry (`arch.conf` and `arch-lts.conf`)
+3. **Initramfs**: a systemd-based initramfs (`sd-encrypt`) handles resume natively. A busybox one (`encrypt`) needs the `resume` hook after `encrypt`, which `setup.sh` adds. Without the hook and the params, hibernate writes its image and the next power-on cold-boots into a fresh login (seen on the desktop until 2026-12-31).
 
 ### Tradeoffs vs Suspend
 

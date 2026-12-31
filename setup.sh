@@ -282,19 +282,46 @@ if [[ "$OS" == "Linux" ]]; then
             echo "- Swap file already in /etc/fstab."
         fi
 
-        # Add resume kernel parameters (needed for hibernate)
-        if ! grep -q 'resume=' "$BOOT_ENTRY"; then
-            RESUME_OFFSET=$(sudo filefrag -v "$SWAPFILE" | awk '$1=="0:" {print $4}' | sed 's/\.\.//')
-            if [[ -n "$RESUME_OFFSET" ]]; then
-                echo "-> Adding resume parameters to boot entry..."
-                sudo sed -i "/^options / s|$| resume=/dev/mapper/cryptroot resume_offset=${RESUME_OFFSET}|" "$BOOT_ENTRY"
-                echo "- resume=/dev/mapper/cryptroot resume_offset=${RESUME_OFFSET} added."
-                echo "  NOTE: Run 'sudo mkinitcpio -P' and reboot before first hibernate."
-            else
-                echo "- WARNING: Could not determine swap file offset. Run 'sudo filefrag -v $SWAPFILE' manually."
-            fi
+        # Resume kernel parameters tell the initramfs where the hibernate image
+        # is. Without them the machine cold-boots after hibernating and the
+        # session is lost. Every boot entry needs them, the LTS one included.
+        # resume_offset is where the swap file starts on disk. It only moves if
+        # the file is recreated, so it is rechecked on every run and corrected.
+        RESUME_OFFSET=$(sudo filefrag -v "$SWAPFILE" | awk '$1=="0:" {print $4}' | sed 's/\.\.//')
+        if [[ -z "$RESUME_OFFSET" ]]; then
+            echo "- WARNING: Could not determine swap file offset. Run 'sudo filefrag -v $SWAPFILE' manually."
         else
-            echo "- Resume parameters already in boot entry."
+            for entry in "$BOOT_ENTRY" /boot/loader/entries/arch-lts.conf; do
+                [[ -f "$entry" ]] || continue
+                if grep -qE "resume_offset=${RESUME_OFFSET}([[:space:]]|$)" "$entry"; then
+                    echo "- Resume parameters already in $(basename "$entry")."
+                elif grep -q 'resume_offset=' "$entry"; then
+                    echo "-> Swap file moved; updating resume_offset in $(basename "$entry")..."
+                    sudo sed -i -E "/^options[[:space:]]/ s|resume_offset=[0-9]+|resume_offset=${RESUME_OFFSET}|" "$entry"
+                    echo "- resume_offset=${RESUME_OFFSET} set."
+                else
+                    echo "-> Adding resume parameters to $(basename "$entry")..."
+                    sudo sed -i -E "/^options[[:space:]]/ s|$| resume=/dev/mapper/cryptroot resume_offset=${RESUME_OFFSET}|" "$entry"
+                    echo "- resume=/dev/mapper/cryptroot resume_offset=${RESUME_OFFSET} added."
+                fi
+            done
+        fi
+
+        # A busybox initramfs (base/udev/encrypt) reads those parameters only
+        # through the 'resume' hook, which must run after 'encrypt' unlocks the
+        # volume holding the swap file. A systemd initramfs resumes on its own.
+        MKINITCPIO_CONF="/etc/mkinitcpio.conf"
+        if grep -qE '^HOOKS=.*\bsystemd\b' "$MKINITCPIO_CONF"; then
+            echo "- systemd initramfs resumes from hibernate natively."
+        elif grep -qE '^HOOKS=.*\bresume\b' "$MKINITCPIO_CONF"; then
+            echo "- resume hook already in initramfs."
+        elif grep -qE '^HOOKS=.*\bencrypt\b' "$MKINITCPIO_CONF"; then
+            echo "-> Adding resume hook to mkinitcpio..."
+            sudo sed -i -E '/^HOOKS=/ s/\bencrypt\b/encrypt resume/' "$MKINITCPIO_CONF"
+            sudo mkinitcpio -P
+            echo "- resume hook added and initramfs rebuilt. Reboot before the next hibernate."
+        else
+            echo "- WARNING: no 'encrypt' or 'systemd' hook in $MKINITCPIO_CONF; add the 'resume' hook manually."
         fi
 
         # Lid close: suspend-then-hibernate (takes effect after reboot). Suspend
