@@ -249,9 +249,9 @@ if [[ "$OS" == "Linux" ]]; then
     # Swap and hibernate support: create swap file sized to RAM.
     # Swap file lives inside the LUKS volume, so it's encrypted at rest automatically.
     # Hibernate backs the suspend-then-hibernate sleep mode configured below.
-    # NOTE: hibernate (S4) is only safe on linux-lts (6.18). The mainline 'linux'
-    # kernel (7.0+) has an amdgpu/TTM eviction NULL-deref (ttm_lru_bulk_move_del)
-    # that hard-hangs on resume — which is why the LTS entry is the default boot.
+    # NOTE: 'linux' 7.0 to 7.2.14 had an amdgpu/TTM eviction NULL-deref
+    # (ttm_lru_bulk_move_del) that hard-hangs on resume. If it comes back, boot
+    # the linux-lts entry; see docs/suspend-resume-issue.md.
     BOOT_ENTRY="/boot/loader/entries/arch.conf"
     SWAPFILE="/swapfile"
     # Swap must be >= RAM for hibernate to write the full memory image
@@ -326,8 +326,7 @@ if [[ "$OS" == "Linux" ]]; then
 
         # Lid close: suspend-then-hibernate (takes effect after reboot). Suspend
         # (s2idle) for the first 6h saves battery with instant resume; after that
-        # it hands off to hibernate for zero drain. Safe on linux-lts; see the
-        # kernel note above re: the 7.0+ mainline TTM hibernate bug.
+        # it hands off to hibernate for zero drain.
         LID_CONF="/etc/systemd/logind.conf.d/lid-sleep.conf"
         if ! grep -qs '^HandleLidSwitch=suspend-then-hibernate$' "$LID_CONF"; then
             echo "-> Setting lid close to suspend-then-hibernate..."
@@ -377,16 +376,22 @@ if [[ "$OS" == "Linux" ]]; then
             echo "- linux-lts boot entry already exists."
         fi
 
-        # Default to the LTS entry: the mainline 'linux' kernel (7.0+) carries the
-        # amdgpu/TTM eviction NULL-deref regression that hard-hangs the machine;
-        # linux-lts 6.18 predates it and is the safe daily driver.
+        # Default to the mainline 'linux' entry; linux-lts stays in the boot menu
+        # as the fallback. This also moves a machine off an earlier LTS pin.
         LOADER_CONF="/boot/loader/loader.conf"
-        if [[ -f "$LOADER_CONF" ]] && ! grep -qE '^default[[:space:]]+arch-lts\.conf$' "$LOADER_CONF"; then
-            echo "-> Setting linux-lts as the default boot entry..."
-            sudo sed -i 's/^default .*/default arch-lts.conf/' "$LOADER_CONF"
-            echo "- Default boot entry set to arch-lts.conf."
+        if [[ ! -f "$LOADER_CONF" ]]; then
+            echo "- No $LOADER_CONF, skipping default boot entry."
+        elif grep -qE '^default[[:space:]]+arch\.conf[[:space:]]*$' "$LOADER_CONF"; then
+            echo "- Default boot entry already arch.conf."
         else
-            echo "- Default boot entry already arch-lts.conf (or no loader.conf)."
+            echo "-> Setting linux as the default boot entry..."
+            # A loader.conf may have no 'default' line at all, so add one then.
+            if grep -qE '^default[[:space:]]' "$LOADER_CONF"; then
+                sudo sed -i -E 's/^default[[:space:]].*/default arch.conf/' "$LOADER_CONF"
+            else
+                echo "default arch.conf" | sudo tee -a "$LOADER_CONF" > /dev/null
+            fi
+            echo "- Default boot entry set to arch.conf."
         fi
     else
         echo "- linux-lts or systemd-boot entry not present, skipping LTS boot entry."

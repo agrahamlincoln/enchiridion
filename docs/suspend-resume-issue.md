@@ -2,7 +2,7 @@
 
 **Date discovered:** 2026-03-21
 **Status:** RESOLVED 2026-06-12 — root cause was the Intel AX210 wifi card; replaced with MediaTek MT7925 (see Resolution section)
-**Active follow-up (updated 2026-11-14):** a *separate* kernel-7.0+ TTM hibernate regression is mitigated by defaulting to `linux-lts`. The upstream fix has merged (mainline 7.3, stable 7.2.15) and awaits the reproducer on this machine. See the final section, "TTM Hibernate Lockup (kernel 7.0+ regression) & linux-lts Pin," for the proven root cause and the exit criteria for swapping back.
+**Active follow-up (updated 2026-12-31):** a *separate* kernel-7.0+ TTM hibernate regression was mitigated by defaulting to `linux-lts`. The upstream fix has merged (mainline 7.3, stable 7.2.15) and the pin was removed on 2026-12-31: `setup.sh` now defaults to Arch `linux`, with `linux-lts` kept as the fallback entry. The reproducer has not been run. See the final section, "TTM Hibernate Lockup (kernel 7.0+ regression) & linux-lts Pin," for the proven root cause and what to do if the lockup returns.
 **Machine:** Framework Laptop 13 (AMD Ryzen AI 300 Series)
 
 ## Hardware
@@ -263,7 +263,7 @@ Cleanup done with the swap:
 ## TTM Hibernate Lockup (kernel 7.0+ regression) & linux-lts Pin
 
 **Date:** 2026-06-22
-**Status (2026-11-14):** MITIGATED, FIX MERGED, UNTESTED HERE. `linux-lts` 6.18 still boots by default (set in `loader.conf` by `setup.sh`, commit `f94433e`). The upstream fix is in mainline 7.3 and stable 7.2.15. Swap back to Arch `linux` once it passes the reproducer. See **Exit Criteria** below.
+**Status (2026-12-31):** FIX MERGED, PIN REMOVED, REPRODUCER NOT RUN. The upstream fix is in mainline 7.3 and stable 7.2.15. `setup.sh` now sets `default arch.conf` in `loader.conf` and keeps `linux-lts` 6.18 as the fallback entry. The only evidence on our machines is one clean hibernate resume on the desktop (Arch `linux` 7.3.11, 2026-12-31); the bug hit about 15% of cycles, so that does not prove it gone. If the lockup returns, pick the LTS entry at the boot menu and run the reproducer under **Exit Criteria** below.
 
 ### Root cause (proven via ramoops capture)
 
@@ -330,6 +330,6 @@ sudo sed -i 's/^default .*/default arch.conf/' /boot/loader/loader.conf
 ```
 `~/lockup-trap.sh` adds the ramoops cmdline to the entry named by `ENTRY=` (`arch.conf` since 2026-11-14; it was the now-deleted `arch-mainline.conf` before). The panic-on-lockup sysctls apply to every kernel while armed, including LTS.
 
-After the switch, revert the `setup.sh` LTS-default block added in commit `f94433e`. Also update the hibernate note in `setup.sh` (around line 246), which says hibernate is only safe on `linux-lts`.
+The switch was made on 2026-12-31 without running this procedure: `setup.sh` no longer pins LTS and sets `default arch.conf` itself, so the `sed` line above is not needed. The procedure stays here as the way to confirm or capture the bug if a lockup returns.
 
 **Why swap back at all:** the MT7925 wifi (mt76) hard-lockup fix landed in **7.1.0 mainline** — there is no single mainline version with *both* that wifi fix and the pre-7.0 TTM code, so on LTS 6.18 you depend on the wifi fix being backported to 6.18.x (probable but unverified). A current kernel with the TTM fix merged restores both. Arch `linux` 7.2.15 is that kernel. If a **wifi-related** freeze ever appears on LTS, that's the likely cause — check whether the mt76 fix is actually in 6.18.x.
