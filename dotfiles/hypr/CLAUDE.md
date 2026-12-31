@@ -76,12 +76,10 @@ adding rules -- field names change across releases.
 ## Testing Changes
 
 ```bash
-# Parse-check a config without running it. This is the only way to test a
-# change to hyprland.lua before a restart, since the backend is chosen at
-# startup and `hyprctl reload` cannot switch to it.
+# Parse-check a config without applying it.
 Hyprland --verify-config -c ~/.config/hypr/hyprland.lua
 
-hyprctl reload        # Reload hyprland config live (same backend only)
+hyprctl reload        # Reload hyprland config live
 hyprctl monitors -j   # Query monitor info (JSON)
 ```
 
