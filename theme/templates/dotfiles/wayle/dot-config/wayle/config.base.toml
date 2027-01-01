@@ -83,7 +83,7 @@ center = [
 right = [
     "custom-updates",
     { name = "status", modules = ["cpu", "ram", "battery", "network", "bluetooth", "volume", "microphone"] },
-    { name = "controls", modules = ["brightness", "hyprsunset", "custom-scale", "custom-ssh", "idle-inhibit"] },
+    { name = "controls", modules = ["brightness", "hyprsunset", "custom-scale", "custom-ssh", "custom-wallpaper", "idle-inhibit"] },
     { name = "alerts", modules = ["custom-disk-alert", "custom-temp-alert"] },
     "notifications",
     "systray",
@@ -319,6 +319,27 @@ icon-bg-color = "transparent"
 button-bg-color = "transparent"
 left-click = "dropdown:custom:ssh"
 
+# Wallpaper — the bijutsu pack wpaperd rotates. The icon turns into a pause
+# sign while rotation is paused, and the module hides when bijutsu knows no
+# wallpaper. Right-click skips to the next one; middle-click pauses.
+[[modules.custom]]
+id = "wallpaper"
+command = "$HOME/.config/hypr/wallpaper-menu.sh status"
+mode = "poll"
+interval-ms = 10000
+icon-name = "ld-image-symbolic"
+icon-map = { paused = "ld-pause-symbolic" }
+hide-if-empty = true
+icon-show = true
+label-show = false
+icon-color = "fg-default"
+icon-bg-color = "transparent"
+button-bg-color = "transparent"
+left-click = "dropdown:custom:wallpaper"
+right-click = "bijutsu wallpaper next"
+middle-click = "bijutsu wallpaper toggle-pause"
+on-action = "$HOME/.config/hypr/wallpaper-menu.sh status"
+
 # Disk alert — only visible above 80%
 [[modules.custom]]
 id = "disk-alert"
@@ -407,3 +428,13 @@ width = 300
 type = "picker"
 list-command = "$HOME/.config/hypr/ssh-hosts.sh list"
 select-command = "$HOME/.config/hypr/ssh-hosts.sh connect"
+
+[dropdowns.custom.wallpaper]
+title = "Wallpaper"
+icon = "ld-image-symbolic"
+width = 300
+
+[[dropdowns.custom.wallpaper.sections]]
+type = "picker"
+list-command = "$HOME/.config/hypr/wallpaper-menu.sh list"
+select-command = "$HOME/.config/hypr/wallpaper-menu.sh select"
